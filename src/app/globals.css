@@ -371,18 +371,6 @@ textarea {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
 }
 
-.swatch-card.black {
-  color: #000000;
-}
-
-.swatch-card.purple {
-  color: #7a2bb5;
-}
-
-.swatch-card.pink {
-  color: #ed4fc6;
-}
-
 .swatch-inner {
   display: flex;
   flex-direction: column;
@@ -462,10 +450,6 @@ textarea {
 .detail-column+.detail-column {
   border-left: 1px solid #a657e3;
   padding-left: clamp(20px, 2.5vw, 32px);
-}
-
-.profile-about-block h3 {
-  display: none;
 }
 
 .profile-about-block p {

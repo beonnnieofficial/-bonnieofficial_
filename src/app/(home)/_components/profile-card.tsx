@@ -1,39 +1,44 @@
 import { RemoteImage } from "@/components/ui/remote-image";
-import { aboutColumns, favoriteColors, foodDetails, hobbyDetails, profileName } from "@/config/profile";
+import type { Profile, ProfileGroup } from "@/lib/sheets/types";
 import { ProfileInfoTabs } from "./profile-info-tabs";
 
-function About() {
+function About({ info, colors }: Pick<Profile, "info" | "colors">) {
+  const columns = [
+    { lang: "th", rows: info.map((f) => [f.labelTh, f.valueTh]), colorLabel: colors.labelTh },
+    { lang: "en", rows: info.map((f) => [f.labelEn, f.valueEn]), colorLabel: colors.labelEn },
+  ];
   return (
     <div className="profile-list-block profile-about-block">
-      {aboutColumns.map((column) => (
-        <div key={column.heading} className="about-column">
-          <h3>{column.heading}</h3>
-          {column.rows.map(([label, value]) => (
+      {columns.map((column) => (
+        <div key={column.lang} lang={column.lang} className="about-column">
+          {column.rows.filter(([label]) => label).map(([label, value]) => (
             <p key={label}><span>{label}</span><strong>{value}</strong></p>
           ))}
-          <div className="about-color-row">
-            <span>{column.colorLabel}</span>
-            <div className="color-swatches">
-              {favoriteColors.map((color) => (
-                <div key={color.en} className={`swatch-card ${color.className}`}>
-                  <div className="swatch-inner">
-                    <div className="swatch-color-box" />
-                    <div className="swatch-info">
-                      <span className="swatch-title-th">{color.th}</span>
-                      <span className="swatch-title-en">{color.en}</span>
+          {colors.items.length > 0 ? (
+            <div className="about-color-row">
+              <span>{column.colorLabel}</span>
+              <div className="color-swatches">
+                {colors.items.map((color) => (
+                  <div key={`${color.th}-${color.en}`} className="swatch-card" style={{ color: color.hex }}>
+                    <div className="swatch-inner">
+                      <div className="swatch-color-box" />
+                      <div className="swatch-info">
+                        <span className="swatch-title-th">{color.th}</span>
+                        <span className="swatch-title-en">{color.en}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       ))}
     </div>
   );
 }
 
-function Details({ groups }: { groups: typeof foodDetails }) {
+function Details({ groups }: { groups: ProfileGroup[] }) {
   return (
     <div className="profile-list-block profile-detail-block">
       {groups.map((group) => (
@@ -46,24 +51,30 @@ function Details({ groups }: { groups: typeof foodDetails }) {
   );
 }
 
-export function ProfileCard({ photo }: { photo: string }) {
+type Props = { name: string; photo: string; profile: Profile };
+
+export function ProfileCard({ name, photo, profile }: Props) {
+  const tabs = [
+    { id: "about", label: "About Her", content: <About info={profile.info} colors={profile.colors} /> },
+  ];
+  if (profile.food.length > 0) {
+    tabs.push({ id: "food", label: "Food", content: <Details groups={profile.food} /> });
+  }
+  if (profile.hobby.length > 0) {
+    tabs.push({ id: "hobby", label: "Hobby", content: <Details groups={profile.hobby} /> });
+  }
+
   return (
     <section className="profile-card" aria-label="Bonnie profile">
       <div className="profile-card-head">
         <div className="profile-card-kicker">PROFILE</div>
-        <h1>{profileName}</h1>
+        <h1>{name}</h1>
       </div>
       <div className="profile-card-body">
         <figure className="profile-photo-frame">
-          <RemoteImage src={photo} alt="Bonnie Pattraphus Borattasuwan" width={400} priority />
+          <RemoteImage src={photo} alt={name} width={400} priority />
         </figure>
-        <ProfileInfoTabs
-          tabs={[
-            { id: "about", label: "About Her", content: <About /> },
-            { id: "food", label: "Food", content: <Details groups={foodDetails} /> },
-            { id: "hobby", label: "Hobby", content: <Details groups={hobbyDetails} /> },
-          ]}
-        />
+        <ProfileInfoTabs tabs={tabs} />
       </div>
     </section>
   );

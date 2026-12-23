@@ -9,12 +9,15 @@ const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 const subscribeToNothing = () => () => {};
 
 type Props = {
+  heading: string;
+  noticeTh: string;
+  noticeEn: string;
   events: ScheduleEvent[];
   /** วันที่ตอนสร้างหน้า ใช้ก่อนที่เบราว์เซอร์จะบอกวันที่จริงของเครื่องผู้ชม */
   initialToday: string;
 };
 
-export function Schedule({ events, initialToday }: Props) {
+export function Schedule({ heading, noticeTh, noticeEn, events, initialToday }: Props) {
   const today = useSyncExternalStore(subscribeToNothing, localToday, () => initialToday);
   const [picked, setPicked] = useState<string | null>(null);
   const [viewed, setViewed] = useState<{ year: number; month: number } | null>(null);
@@ -54,7 +57,7 @@ export function Schedule({ events, initialToday }: Props) {
     <section className="calendar-section">
       <div className="calendar-board">
         <div className="calendar-wrap">
-          <h2 className="cal-label">SCHEDULE</h2>
+          <h2 className="cal-label">{heading}</h2>
           <div className="calendar">
             <div className="cal-header">
               <button type="button" className="cal-nav" aria-label="เดือนก่อนหน้า" disabled={atStart} onClick={() => moveMonth(-1)}>&#8249;</button>
@@ -95,7 +98,12 @@ export function Schedule({ events, initialToday }: Props) {
             </div>
           </div>
         </div>
-        <ScheduleDetail date={selected} events={eventsByDate.get(selected) ?? []} />
+        <ScheduleDetail
+          date={selected}
+          events={eventsByDate.get(selected) ?? []}
+          noticeTh={noticeTh}
+          noticeEn={noticeEn}
+        />
       </div>
     </section>
   );

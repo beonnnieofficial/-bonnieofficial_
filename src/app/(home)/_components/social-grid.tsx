@@ -1,10 +1,10 @@
 import { RemoteImage } from "@/components/ui/remote-image";
 import type { Social } from "@/lib/sheets/types";
 
-export function SocialGrid({ socials }: { socials: Social[] }) {
+export function SocialGrid({ heading, socials }: { heading: string; socials: Social[] }) {
   return (
     <section className="social-section">
-      <h2 className="social-label">SOCIAL MEDIA</h2>
+      <h2 className="social-label">{heading}</h2>
       <div className="social-grid">
         {socials.map((s) => (
           <div key={s.platform}>

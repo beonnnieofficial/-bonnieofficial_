@@ -1,7 +1,9 @@
 import Papa from "papaparse";
-import { isImageSource, safeUrl, youtubeId } from "@/lib/media";
+import { defaultTexts, type Texts } from "@/config/texts";
+import { isExternal, isImageSource, safeUrl, youtubeId } from "@/lib/media";
 import type {
-  Award, Contact, GalleryImage, ScheduleEvent, Series, SiteConfig, Social, Video,
+  Award, Contact, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
+  ProfileGroup, ScheduleEvent, Series, SiteConfig, Social, Video,
 } from "./types";
 
 type Row = Record<string, string>;
@@ -27,19 +29,23 @@ export function parseRows(csv: string, requiredColumns: string[]): Row[] {
 /** ในชีตใช้ "-" แทนช่องว่าง */
 const text = (value: string | undefined) => (!value || value === "-" ? "" : value);
 
+const OPTIONAL_TABS: OptionalTab[] = ["series", "gallery", "profile", "menu", "footer"];
+
 export function parseConfig(csv: string): SiteConfig {
   const values = new Map<string, string>();
   for (const row of parseRows(csv, ["key", "value"])) {
     if (row.key && row.value && !values.has(row.key)) values.set(row.key, row.value);
   }
-  const get = (key: string) => values.get(key) ?? "";
-  const gid = (key: string) => (/^\d+$/.test(get(key)) ? get(key) : "");
-  return {
-    siteName: get("site_name"),
-    profileImage: safeUrl(get("profile_img_1")),
-    seriesGid: gid("series_gid"),
-    galleryGid: gid("gallery_gid"),
-  };
+  const texts = { ...defaultTexts };
+  for (const key of Object.keys(defaultTexts) as (keyof Texts)[]) {
+    texts[key] = text(values.get(key)) || defaultTexts[key];
+  }
+  const gids: SiteConfig["gids"] = {};
+  for (const tab of OPTIONAL_TABS) {
+    const gid = values.get(`${tab}_gid`);
+    if (gid && /^\d+$/.test(gid)) gids[tab] = gid;
+  }
+  return { texts, profileImage: safeUrl(values.get("profile_img_1") ?? ""), gids };
 }
 
 export function parseBanners(csv: string): string[] {
@@ -118,4 +124,59 @@ export function parseGallery(csv: string): GalleryImage[] {
   return parseRows(csv, ["image_url"])
     .filter((r) => isImageSource(r.image_url))
     .map((r) => ({ image: r.image_url, caption: text(r.caption), date: text(r.date) }));
+}
+
+/** รับเฉพาะลิงก์เว็บ หน้าในเว็บนี้ (/...) และ # ที่ยังไม่มีปลายทาง */
+const isHref = (value: string) => isExternal(value) || value === "#" || /^\/(?!\/)/.test(value);
+
+export function parseMenu(csv: string): MenuItem[] {
+  return parseRows(csv, ["label", "link", "icon"])
+    .filter((r) => r.label && isHref(r.link))
+    .map((r) => ({ label: r.label, href: r.link, icon: r.icon.toLowerCase() }));
+}
+
+/** section เป็น "social" คือแถวไอคอน นอกนั้นคือชื่อหัวข้อของแต่ละคอลัมน์ */
+export function parseFooter(csv: string): FooterContent {
+  const socials: LinkItem[] = [];
+  const columns = new Map<string, LinkItem[]>();
+  for (const r of parseRows(csv, ["section", "label", "link"])) {
+    if (!r.section || !r.label) continue;
+    const item = { label: r.label, href: isHref(r.link) ? r.link : "#" };
+    if (r.section.toLowerCase() === "social") socials.push(item);
+    else columns.set(r.section, [...(columns.get(r.section) ?? []), item]);
+  }
+  return { socials, columns: [...columns].map(([title, links]) => ({ title, links })) };
+}
+
+const both = (th: string, en: string) => [th, en].filter(Boolean).join(" / ");
+
+/** section: info = ข้อมูลส่วนตัว, color = สีที่ชอบ, food / hobby = รายการที่จัดกลุ่มตาม label */
+export function parseProfile(csv: string): Profile {
+  const profile: Profile = { info: [], colors: { labelTh: "", labelEn: "", items: [] }, food: [], hobby: [] };
+  const add = (groups: ProfileGroup[], heading: string, item: string) => {
+    const group = groups.find((g) => g.heading === heading);
+    if (group) group.items.push(item);
+    else groups.push({ heading, items: [item] });
+  };
+
+  for (const r of parseRows(csv, ["section", "label_th", "value_th", "label_en", "value_en"])) {
+    const fact = {
+      labelTh: text(r.label_th), valueTh: text(r.value_th),
+      labelEn: text(r.label_en), valueEn: text(r.value_en),
+    };
+    const section = r.section.toLowerCase();
+    if (section === "info") {
+      profile.info.push(fact);
+    } else if (section === "color") {
+      profile.colors.labelTh ||= fact.labelTh;
+      profile.colors.labelEn ||= fact.labelEn;
+      const hex = /^#[0-9a-f]{6}$/i.test(r.color ?? "") ? r.color : "#cccccc";
+      profile.colors.items.push({ th: fact.valueTh, en: fact.valueEn, hex });
+    } else if (section === "food" || section === "hobby") {
+      add(profile[section], both(fact.labelTh, fact.labelEn), both(fact.valueTh, fact.valueEn));
+    } else {
+      console.warn(`[sheets] ไม่รู้จัก section "${r.section}" ในแท็บ Profile`);
+    }
+  }
+  return profile;
 }

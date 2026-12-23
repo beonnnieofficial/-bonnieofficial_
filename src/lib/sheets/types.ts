@@ -1,9 +1,13 @@
+import type { Texts } from "@/config/texts";
+
+/** แท็บเสริมที่เปิดใช้โดยใส่เลข gid ในแท็บ Config เช่น key "series_gid" */
+export type OptionalTab = "series" | "gallery" | "profile" | "menu" | "footer";
+
 export type SiteConfig = {
-  siteName: string;
+  texts: Texts;
   profileImage: string;
-  /** ว่าง = ยังไม่ได้เพิ่มแท็บนี้ในชีต */
-  seriesGid: string;
-  galleryGid: string;
+  /** ไม่มีค่า = ยังไม่ได้เพิ่มแท็บนั้นในชีต */
+  gids: Partial<Record<OptionalTab, string>>;
 };
 
 export type ScheduleEvent = {
@@ -33,3 +37,16 @@ export type Series = {
   /** ค่า CSS object-position เช่น "30% center" */
   imagePosition: string;
 };
+
+export type ProfileFact = { labelTh: string; valueTh: string; labelEn: string; valueEn: string };
+export type ProfileGroup = { heading: string; items: string[] };
+export type Profile = {
+  info: ProfileFact[];
+  colors: { labelTh: string; labelEn: string; items: { th: string; en: string; hex: string }[] };
+  food: ProfileGroup[];
+  hobby: ProfileGroup[];
+};
+
+export type LinkItem = { label: string; href: string };
+export type MenuItem = LinkItem & { icon: string };
+export type FooterContent = { socials: LinkItem[]; columns: { title: string; links: LinkItem[] }[] };

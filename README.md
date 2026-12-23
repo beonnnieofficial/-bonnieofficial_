@@ -30,16 +30,41 @@ npm run dev
 - อย่าเปลี่ยนชื่อหัวคอลัมน์
 - รูปใน Google Drive ต้องแชร์เป็น "ทุกคนที่มีลิงก์"
 
-### เปิดใช้แท็บ Series และ Gallery
+### แท็บและคอลัมน์
 
-1. เพิ่มแท็บใหม่ โดยแถวแรกเป็นหัวคอลัมน์ตามนี้
-   - Series: `title, year, role, image_url, watch, trailer, image_position`
-     (`role` ใช้ `Main Role` หรือ `Support Role`, ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`, `image_position` เว้นว่างได้)
-   - Gallery: `image_url, caption, date`
-2. เปิดแท็บนั้น แล้วดูเลขหลัง `gid=` ใน URL ของ Google Sheets
-3. ในแท็บ Config เพิ่มแถว `series_gid` หรือ `gallery_gid` แล้วใส่เลขนั้นในคอลัมน์ `value`
+ลำดับคอลัมน์สลับได้ แต่ชื่อหัวคอลัมน์ต้องตรง
 
-ก่อนมีแท็บ Series เว็บจะใช้ข้อมูลใน `src/config/series.ts` ส่วนเมนู GALLERY จะขึ้นเองเมื่อมีรูปอย่างน้อยหนึ่งรูป
+| แท็บ | หัวคอลัมน์ | แสดงที่ไหน |
+|---|---|---|
+| Config | `key, value` | ข้อความทั่วไป รูปโปรไฟล์ และเลข gid |
+| Slider | `image_url` | แบนเนอร์ |
+| Schedule | `date, title, location, time, livestream, with, note` | ตารางงาน |
+| Socials | `platform, image_url, link, followers` | SOCIAL MEDIA |
+| Videos, Youtube | `youtube_link, title` | OFFICIAL VIDEO, หน้า YouTube |
+| Awards | `award, date, event` | รางวัล |
+| Contact | `platform, handle, url, icon` | หน้า Contact |
+| Series | `title, year, role, image_url, watch, trailer, image_position` | หน้า Series |
+| Gallery | `image_url, caption, date` | หน้า Gallery |
+| Profile | `section, label_th, value_th, label_en, value_en, color` | การ์ดโปรไฟล์ |
+| Menu | `label, link, icon` | เมนู |
+| Footer | `section, label, link` | ท้ายเว็บ |
+
+- Config: key ของข้อความทั้งหมดอยู่ใน `src/config/texts.ts` รูปโปรไฟล์ใช้ key `profile_img_1`
+- Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`
+- Profile: `section` ใช้ `info`, `color`, `food` หรือ `hobby` ช่อง `color` ใส่รหัสสี เช่น `#7a2bb5`
+- Menu: `icon` ใช้ `home`, `youtube`, `gallery`, `contact`, `income` หรือ `food` ชื่ออื่นจะเป็นรูปลิงก์ เมนู GALLERY ซ่อนเองจนกว่าจะมีรูป
+- Footer: `section` เป็น `social` คือแถวไอคอน นอกนั้นคือชื่อหัวข้อคอลัมน์
+
+### เปิดใช้แท็บ Series, Gallery, Profile, Menu และ Footer
+
+ห้าแท็บนี้ต้องบอกเลขให้เว็บรู้จักหนึ่งครั้ง
+
+1. เปิดแท็บนั้น แล้วดูเลขหลัง `gid=` ใน URL ของ Google Sheets
+2. ใส่เลขในแท็บ Config ที่ key `series_gid`, `gallery_gid`, `profile_gid`, `menu_gid` หรือ `footer_gid`
+
+ถ้ายังไม่ใส่เลข แท็บว่าง หรือเลขผิด เว็บจะใช้ค่าสำรองใน `src/config/`
+
+แท็บเดิม (Config, Schedule และอื่น ๆ) ห้ามลบแล้วสร้างใหม่ เพราะเลข gid จะเปลี่ยน ให้แก้ข้อมูลข้างในแทน
 
 ## โครงสร้าง
 
@@ -48,12 +73,12 @@ src/
 ├─ app/          หน้าเว็บ: หนึ่งโฟลเดอร์คือหนึ่ง URL
 │  └─ (home)/    /, /series, /awards ที่ใช้แถบแท็บร่วมกัน
 ├─ components/   ชิ้นส่วนที่ใช้หลายหน้า
-├─ config/       เมนู ข้อมูลโปรไฟล์ และข้อมูลซีรีส์สำรอง
+├─ config/       ค่าสำรองเมื่อไม่มีข้อมูลในชีต
 ├─ fonts/
 └─ lib/sheets/   อ่านและแปลงข้อมูลจาก Google Sheets
 ```
 
-เพิ่มหน้าใหม่: สร้าง `src/app/<ชื่อ>/page.tsx` แล้วเพิ่มเมนูใน `src/config/navigation.ts`
+เพิ่มหน้าใหม่: สร้าง `src/app/<ชื่อ>/page.tsx` แล้วเพิ่มเมนูในแท็บ Menu
 
 ## ค่าตั้งต้น (ไม่บังคับ)
 

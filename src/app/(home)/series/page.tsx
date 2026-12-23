@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { WorksIcon } from "@/components/icons";
-import { getSeries } from "@/lib/sheets/queries";
+import { getConfig, getSeries } from "@/lib/sheets/queries";
 import { SeriesList } from "../_components/series-list";
 
 export const metadata: Metadata = { title: "Series", alternates: { canonical: "/series" } };
 
 export default async function SeriesPage() {
-  const series = await getSeries();
+  const [{ texts }, series] = await Promise.all([getConfig(), getSeries()]);
   const count = (test: (s: (typeof series)[number]) => boolean) => series.filter(test).length;
   const stats = [
     { icon: <WorksIcon />, value: series.length, label: "Works" },
@@ -28,10 +28,8 @@ export default async function SeriesPage() {
     <div className="series-panel">
       <div className="series-header">
         <div className="series-title-area">
-          <h1 className="series-main-title">Bonnie’s Series</h1>
-          <p className="series-subtitle">
-            ผลงานการแสดงซีรี่ย์ของบอนนี่ ภัทราภัสร์ ทั้งบทบาทนักแสดงนำและนักแสดงสมทบ
-          </p>
+          <h1 className="series-main-title">{texts.series_title}</h1>
+          <p className="series-subtitle">{texts.series_description}</p>
         </div>
         <div className="series-stats-board">
           {stats.map((stat) => (

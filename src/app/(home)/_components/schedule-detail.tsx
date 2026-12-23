@@ -15,7 +15,9 @@ function Row({ icon, children }: { icon: React.ReactNode; children: React.ReactN
 
 const icon = (name: string) => <i className={name} aria-hidden="true" />;
 
-export function ScheduleDetail({ date, events }: { date: string; events: ScheduleEvent[] }) {
+type Props = { date: string; events: ScheduleEvent[]; noticeTh: string; noticeEn: string };
+
+export function ScheduleDetail({ date, events, noticeTh, noticeEn }: Props) {
   const heading = formatDateKey(date);
 
   return (
@@ -49,11 +51,8 @@ export function ScheduleDetail({ date, events }: { date: string; events: Schedul
         ))}
       </div>
       <div className="schedule-detail-notice">
-        งดติดตามศิลปินนอกเวลางาน ห้ามดักรอศิลปินบริเวณห้องพักหรือลานจอดรถ และตึกสังกัด
-        <span>
-          Please refrain from following the artists outside of work hours. Please do not wait near their
-          residences, parking lots and company building.
-        </span>
+        {noticeTh}
+        <span>{noticeEn}</span>
       </div>
     </aside>
   );

@@ -1,6 +1,5 @@
-import type { NavIcon as NavIconName } from "@/config/navigation";
-
-const fontAwesome: Record<Exclude<NavIconName, "food">, string> = {
+/** ชื่อในคอลัมน์ icon ของแท็บ Menu ชื่ออื่นจะได้ไอคอนรูปลิงก์ */
+const fontAwesome: Record<string, string> = {
   home: "fa-solid fa-house",
   youtube: "fa-brands fa-youtube",
   gallery: "fa-solid fa-image",
@@ -8,8 +7,8 @@ const fontAwesome: Record<Exclude<NavIconName, "food">, string> = {
   income: "fa-solid fa-hand-holding-dollar",
 };
 
-export function NavIcon({ name }: { name: NavIconName }) {
-  if (name !== "food") return <i className={fontAwesome[name]} aria-hidden="true" />;
+export function NavIcon({ name }: { name: string }) {
+  if (name !== "food") return <i className={fontAwesome[name] ?? "fa-solid fa-link"} aria-hidden="true" />;
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
       <path d="M18.8 3.3a.6.6 0 0 0-.6-.3h-1.2a.6.6 0 0 0-.6.6v.3h.8l1 3.1h1.1L18.8 3.3z" />

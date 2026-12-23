@@ -6,6 +6,8 @@ export function safeUrl(value: string): string {
   return /^https?:\/\//i.test(value) ? value : "";
 }
 
+export const isExternal = (href: string) => safeUrl(href) !== "";
+
 export function driveId(url: string): string | null {
   return /^https:\/\/(?:drive|docs|lh3)\.google(?:usercontent)?\.com\//.test(url)
     ? (url.match(DRIVE_ID)?.[1] ?? null)

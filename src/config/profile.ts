@@ -1,58 +1,38 @@
-export const profileName = "Bonnie - Pattraphus Borattasuwan";
+import type { Profile } from "@/lib/sheets/types";
 
-type Facts = { heading: string; colorLabel: string; rows: [label: string, value: string][] };
-
-export const aboutColumns: Facts[] = [
-  {
-    heading: "ข้อมูลส่วนตัว / About Her",
-    colorLabel: "สีที่ชอบ",
-    rows: [
-      ["ชื่อ - นามสกุล", "ภัทราภัสร์ โบรัชตะสุวรรณ์"],
-      ["ชื่อเล่น", "บอนนี่"],
-      ["วันเกิด", "27 / มกราคม / 2547"],
-      ["ส่วนสูง", "164"],
-      ["น้ำหนัก", "47"],
-      ["ไซส์เสื้อ", "M"],
-      ["ไซส์รองเท้า", "37.5 - 38 [EU]"],
-      ["ไซส์กางเกง", "เอว 24 - 25 สะโพก 35.5"],
+/** ใช้จนกว่าจะเพิ่มแท็บ Profile ในชีต (ดู README) */
+export const fallbackProfile: Profile = {
+  info: [
+    { labelTh: "ชื่อ - นามสกุล", valueTh: "ภัทราภัสร์ โบรัชตะสุวรรณ์", labelEn: "Name - Surname", valueEn: "Pattraphus Borattasuwan" },
+    { labelTh: "ชื่อเล่น", valueTh: "บอนนี่", labelEn: "Nickname", valueEn: "Bonnie" },
+    { labelTh: "วันเกิด", valueTh: "27 / มกราคม / 2547", labelEn: "Birthday", valueEn: "27 / January / 2004" },
+    { labelTh: "ส่วนสูง", valueTh: "164", labelEn: "Height", valueEn: "164" },
+    { labelTh: "น้ำหนัก", valueTh: "47", labelEn: "Weight", valueEn: "47" },
+    { labelTh: "ไซส์เสื้อ", valueTh: "M", labelEn: "Shirt Size", valueEn: "M" },
+    { labelTh: "ไซส์รองเท้า", valueTh: "37.5 - 38 [EU]", labelEn: "Shoes Size", valueEn: "37.5 - 38 [EU]" },
+    { labelTh: "ไซส์กางเกง", valueTh: "เอว 24 - 25 สะโพก 35.5", labelEn: "Pant Size", valueEn: "waist 24 - 25 hip 35.5" },
+  ],
+  colors: {
+    labelTh: "สีที่ชอบ",
+    labelEn: "Favorite Color",
+    items: [
+      { th: "สีดำ", en: "Black", hex: "#000000" },
+      { th: "สีม่วง", en: "Purple", hex: "#7a2bb5" },
+      { th: "สีชมพู", en: "Pink", hex: "#ed4fc6" },
     ],
   },
-  {
-    heading: "Profile",
-    colorLabel: "Favorite Color",
-    rows: [
-      ["Name - Surname", "Pattraphus Borattasuwan"],
-      ["Nickname", "Bonnie"],
-      ["Birthday", "27 / January / 2004"],
-      ["Height", "164"],
-      ["Weight", "47"],
-      ["Shirt Size", "M"],
-      ["Shoes Size", "37.5 - 38 [EU]"],
-      ["Pant Size", "waist 24 - 25 hip 35.5"],
-    ],
-  },
-];
-
-export const favoriteColors = [
-  { className: "black", th: "สีดำ", en: "Black" },
-  { className: "purple", th: "สีม่วง", en: "Purple" },
-  { className: "pink", th: "สีชมพู", en: "Pink" },
-];
-
-type Detail = { heading: string; items: string[] };
-
-export const foodDetails: Detail[] = [
-  {
-    heading: "อาหารที่ชอบ / Favorite Foods",
-    items: ["ผลไม้ตระกูลเบอร์รี่ / Berries", "ซีฟู้ด / Seafood", "สลัดผัก / Salmon, Japanese foods"],
-  },
-  { heading: "อาหารที่แพ้ / Food Allergies", items: ["เนื้อวัว / Beef", "นมวัว / Cow's Milk"] },
-];
-
-export const hobbyDetails: Detail[] = [
-  {
-    heading: "งานอดิเรก / Hobby",
-    items: ["ดูหนังและซีรีส์ / Watching movies and series", "ฟังเพลง / Listening to music", "ถ่ายรูป / Taking photos"],
-  },
-  { heading: "สิ่งที่สนใจ / Interests", items: ["แฟชั่น / Fashion", "การแสดง / Acting"] },
-];
+  food: [
+    {
+      heading: "อาหารที่ชอบ / Favorite Foods",
+      items: ["ผลไม้ตระกูลเบอร์รี่ / Berries", "ซีฟู้ด / Seafood", "สลัดผัก / Salmon, Japanese foods"],
+    },
+    { heading: "อาหารที่แพ้ / Food Allergies", items: ["เนื้อวัว / Beef", "นมวัว / Cow's Milk"] },
+  ],
+  hobby: [
+    {
+      heading: "งานอดิเรก / Hobby",
+      items: ["ดูหนังและซีรีส์ / Watching movies and series", "ฟังเพลง / Listening to music", "ถ่ายรูป / Taking photos"],
+    },
+    { heading: "สิ่งที่สนใจ / Interests", items: ["แฟชั่น / Fashion", "การแสดง / Acting"] },
+  ],
+};

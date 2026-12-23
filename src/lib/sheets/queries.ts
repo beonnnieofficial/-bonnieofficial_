@@ -1,12 +1,15 @@
 import "server-only";
 import { cache } from "react";
+import { fallbackFooter } from "@/config/footer";
+import { fallbackMenu } from "@/config/navigation";
+import { fallbackProfile } from "@/config/profile";
 import { fallbackSeries } from "@/config/series";
 import { fetchTab } from "./client";
 import {
-  parseAwards, parseBanners, parseConfig, parseContacts, parseGallery,
-  parseSchedule, parseSeries, parseSocials, parseVideos,
+  parseAwards, parseBanners, parseConfig, parseContacts, parseFooter, parseGallery,
+  parseMenu, parseProfile, parseSchedule, parseSeries, parseSocials, parseVideos,
 } from "./parse";
-import type { GalleryImage, Series } from "./types";
+import type { OptionalTab } from "./types";
 
 /** เลข gid ของแต่ละแท็บ ดูได้จากท้าย URL ตอนเปิดแท็บนั้นใน Google Sheets */
 const GID = {
@@ -29,29 +32,32 @@ export const getChannelVideos = async () => parseVideos(await fetchTab(GID.youtu
 export const getContacts = async () => parseContacts(await fetchTab(GID.contact));
 export const getAwards = async () => parseAwards(await fetchTab(GID.awards));
 
-/*
- * Series และ Gallery เป็นแท็บเสริม เปิดใช้โดยใส่ series_gid / gallery_gid ในแท็บ Config
- * ถ้าใส่เลขผิด หน้าอื่นของเว็บต้องยังทำงานได้ จึงบันทึก error แล้วใช้ค่าสำรองแทน
+/**
+ * แท็บเสริม เปิดใช้โดยใส่ <ชื่อ>_gid ในแท็บ Config
+ * ถ้ายังไม่มีแท็บ แท็บว่าง หรือใส่เลขผิด จะใช้ค่าสำรอง หน้าอื่นของเว็บจึงไม่พังตาม
  */
-export async function getSeries(): Promise<Series[]> {
-  const { seriesGid } = await getConfig();
-  if (!seriesGid) return fallbackSeries;
+async function optionalTab<T>(
+  tab: OptionalTab,
+  parse: (csv: string) => T,
+  isEmpty: (data: T) => boolean,
+  fallback: T,
+): Promise<T> {
+  const gid = (await getConfig()).gids[tab];
+  if (!gid) return fallback;
   try {
-    const series = parseSeries(await fetchTab(seriesGid));
-    return series.length > 0 ? series : fallbackSeries;
+    const data = parse(await fetchTab(gid));
+    return isEmpty(data) ? fallback : data;
   } catch (error) {
-    console.error("[sheets] อ่านแท็บ Series ไม่ได้", error);
-    return fallbackSeries;
+    console.error(`[sheets] อ่านแท็บ ${tab} ไม่ได้`, error);
+    return fallback;
   }
 }
 
-export const getGallery = cache(async (): Promise<GalleryImage[]> => {
-  const { galleryGid } = await getConfig();
-  if (!galleryGid) return [];
-  try {
-    return parseGallery(await fetchTab(galleryGid));
-  } catch (error) {
-    console.error("[sheets] อ่านแท็บ Gallery ไม่ได้", error);
-    return [];
-  }
-});
+const noRows = (rows: unknown[]) => rows.length === 0;
+
+export const getSeries = () => optionalTab("series", parseSeries, noRows, fallbackSeries);
+export const getGallery = () => optionalTab("gallery", parseGallery, noRows, []);
+export const getMenu = () => optionalTab("menu", parseMenu, noRows, fallbackMenu);
+export const getProfile = () => optionalTab("profile", parseProfile, (p) => noRows(p.info), fallbackProfile);
+export const getFooter = () =>
+  optionalTab("footer", parseFooter, (f) => noRows(f.socials) && noRows(f.columns), fallbackFooter);

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { parseAwards, parseConfig, parseGallery, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
+import { parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
 
 const HEADER = "date,title,location,time,livestream,with,note,note_color";
 
@@ -44,7 +44,9 @@ describe("parseRows", () => {
 describe("แท็บอื่น", () => {
   it("Config ใช้ค่าแรกเมื่อ key ซ้ำ และรับ gid เฉพาะตัวเลข", () => {
     const config = parseConfig("key,value\nsite_name,A\nsite_name,B\nseries_gid,123\ngallery_gid,abc");
-    expect(config).toMatchObject({ siteName: "A", seriesGid: "123", galleryGid: "" });
+    expect(config.texts.site_name).toBe("A");
+    expect(config.texts.heading_schedule).toBe("SCHEDULE");
+    expect(config.gids).toEqual({ series: "123" });
   });
 
   it("ตัดวิดีโอที่ไม่ใช่ลิงก์ YouTube ออก", () => {
@@ -59,5 +61,41 @@ describe("แท็บอื่น", () => {
 
   it("Awards ใช้ได้แม้ไม่มีคอลัมน์ event", () => {
     expect(parseAwards("award,date\nA,2026")).toEqual([{ award: "A", date: "2026", event: "" }]);
+  });
+});
+
+describe("แท็บ Profile, Menu และ Footer", () => {
+  it("จัด Profile ตาม section และกลุ่มตาม label", () => {
+    const profile = parseProfile(
+      [
+        "section,label_th,value_th,label_en,value_en,color",
+        "info,ชื่อเล่น,บอนนี่,Nickname,Bonnie,",
+        "color,สีที่ชอบ,สีม่วง,Favorite Color,Purple,#7a2bb5",
+        "food,ที่ชอบ,ซีฟู้ด,Likes,Seafood,",
+        'food,ที่ชอบ,สลัด,Likes,"Salmon, Sushi",',
+        "food,ที่แพ้,เนื้อวัว,Allergies,Beef,",
+      ].join("\n"),
+    );
+    expect(profile.info).toHaveLength(1);
+    expect(profile.colors).toEqual({
+      labelTh: "สีที่ชอบ", labelEn: "Favorite Color", items: [{ th: "สีม่วง", en: "Purple", hex: "#7a2bb5" }],
+    });
+    expect(profile.food).toEqual([
+      { heading: "ที่ชอบ / Likes", items: ["ซีฟู้ด / Seafood", "สลัด / Salmon, Sushi"] },
+      { heading: "ที่แพ้ / Allergies", items: ["เนื้อวัว / Beef"] },
+    ]);
+    expect(profile.hobby).toEqual([]);
+  });
+
+  it("Menu ตัดลิงก์ที่ไม่ปลอดภัยออก", () => {
+    const menu = parseMenu("label,link,icon\nHOME,/,Home\nX,javascript:alert(1),home\nY,//evil.example,home");
+    expect(menu).toEqual([{ label: "HOME", href: "/", icon: "home" }]);
+  });
+
+  it("Footer แยกแถวไอคอนออกจากคอลัมน์", () => {
+    expect(parseFooter("section,label,link\nsocial,X,https://x.com/a\nExplore,Blog,\nExplore,Shop,/shop")).toEqual({
+      socials: [{ label: "X", href: "https://x.com/a" }],
+      columns: [{ title: "Explore", links: [{ label: "Blog", href: "#" }, { label: "Shop", href: "/shop" }] }],
+    });
   });
 });
