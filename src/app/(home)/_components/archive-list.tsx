@@ -26,7 +26,7 @@ function groupByEvent(videos: ArchiveVideo[]): [event: string, videos: ArchiveVi
 
 function VideoGrid({ videos, showEvent = false }: { videos: ArchiveVideo[]; showEvent?: boolean }) {
   return (
-    <div className="yt-page-grid">
+    <div className="yt-page-grid archive-grid">
       {videos.map((video, i) => (
         <div key={`${video.id}-${i}`}>
           <VideoLink video={video} className="yt-card" titleClassName="yt-card-title" />
