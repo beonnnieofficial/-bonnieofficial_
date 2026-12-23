@@ -63,6 +63,7 @@ export function parseSchedule(csv: string): ScheduleEvent[] {
       date: r.date,
       title: text(r.title),
       location: text(r.location),
+      map: safeUrl(r.map ?? ""),
       time: text(r.time).replace(/\s*\(th\)/i, ""),
       livestream: text(r.livestream),
       with: text(r.with),

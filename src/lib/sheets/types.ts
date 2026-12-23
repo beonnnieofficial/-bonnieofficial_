@@ -15,6 +15,8 @@ export type ScheduleEvent = {
   date: string;
   title: string;
   location: string;
+  /** ลิงก์แผนที่ของสถานที่ ว่าง = ไม่แสดงปุ่มแผนที่ */
+  map: string;
   time: string;
   livestream: string;
   with: string;

@@ -2130,6 +2130,20 @@ textarea {
   word-break: break-all;
 }
 
+.event-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .e-live-label {
   background: var(--color-primary);
   color: #ffffff !important;

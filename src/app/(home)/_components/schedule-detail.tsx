@@ -37,7 +37,20 @@ export function ScheduleDetail({ date, events, noticeTh, noticeEn }: Props) {
               {event.time ? <span className="event-item-time">{event.time}</span> : null}
             </div>
             <Row icon={<EventIcon />}>{event.title || "-"}</Row>
-            <Row icon={icon("fa-solid fa-location-dot")}>{event.location || "-"}</Row>
+            <Row icon={icon("fa-solid fa-location-dot")}>
+              {event.location || "-"}{" "}
+              {event.map ? (
+                <a
+                  href={event.map}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="event-map"
+                  aria-label={`แผนที่ ${event.location}`}
+                >
+                  {icon("fa-solid fa-map-location-dot")} แผนที่ / Map
+                </a>
+              ) : null}
+            </Row>
             <Row icon={icon("fa-regular fa-circle-user")}>{event.with || "-"}</Row>
             <Row icon={<span className="e-live-label">LIVE</span>}>
               {safeUrl(event.livestream) ? (

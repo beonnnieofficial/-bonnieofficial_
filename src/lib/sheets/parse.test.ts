@@ -12,11 +12,19 @@ describe("parseSchedule", () => {
       date: "2026-09-05",
       title: "Sheep - Wear Your Bow, Own Your Crown",
       location: "Central World, 1st Floor",
+      map: "",
       time: "5:00 PM",
       livestream: "",
       with: "Emi",
       note: "",
     });
+  });
+
+  it("รับลิงก์แผนที่จากคอลัมน์ map เฉพาะลิงก์เว็บ", () => {
+    const maps = parseSchedule(
+      "date,title,location,map\n2026-01-01,A,X,https://maps.app.goo.gl/abc\n2026-01-02,B,Y,-\n2026-01-03,C,Z,javascript:alert(1)",
+    ).map((e) => e.map);
+    expect(maps).toEqual(["https://maps.app.goo.gl/abc", "", ""]);
   });
 
   it("เก็บ _ ไว้ตามเดิม", () => {

@@ -26,6 +26,7 @@ npm run dev
 
 - ใช้ `,` ในช่องได้ตามปกติ
 - วันที่ในแท็บ Schedule ต้องเป็น `YYYY-MM-DD` เช่น `2026-12-25` แถวที่ผิดรูปแบบจะไม่แสดง
+- ช่อง `map` ในแท็บ Schedule ใส่ลิงก์ Google Maps เว้นว่างได้ ถ้าว่างจะไม่มีปุ่มแผนที่
 - ใส่ `-` แทนช่องที่ไม่มีข้อมูล
 - อย่าเปลี่ยนชื่อหัวคอลัมน์
 - รูปใน Google Drive ต้องแชร์เป็น "ทุกคนที่มีลิงก์"
@@ -38,7 +39,7 @@ npm run dev
 |---|---|---|
 | Config | `key, value` | ข้อความทั่วไป รูปโปรไฟล์ และเลข gid |
 | Slider | `image_url` | แบนเนอร์ |
-| Schedule | `date, title, location, time, livestream, with, note` | ตารางงาน |
+| Schedule | `date, title, location, map, time, livestream, with, note` | ตารางงาน |
 | Socials | `platform, image_url, link, followers` | SOCIAL MEDIA |
 | Videos, Youtube | `youtube_link, title` | OFFICIAL VIDEO, หน้า YouTube |
 | Awards | `award, date, event` | รางวัล |
