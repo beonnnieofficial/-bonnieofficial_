@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { getContacts } from "@/lib/sheets/queries";
+
+export const metadata: Metadata = { title: "Contact Us", alternates: { canonical: "/contact" } };
+
+export default async function ContactPage() {
+  const contacts = await getContacts();
+  return (
+    <>
+      <h1 className="contact-label">CONTACT US</h1>
+      <div className="contact-list">
+        {contacts.map((c) => (
+          <a key={c.platform} href={c.url || undefined} target="_blank" rel="noopener noreferrer" className="contact-item">
+            <div className="contact-icon">{c.icon}</div>
+            <div>
+              <div className="contact-platform">{c.platform}</div>
+              <div className="contact-handle">{c.handle}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}
