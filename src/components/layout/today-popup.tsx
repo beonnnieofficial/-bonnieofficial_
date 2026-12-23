@@ -5,22 +5,22 @@ import { EventItem } from "@/components/ui/event-item";
 import { bangkokToday, formatDateKey } from "@/lib/dates";
 import type { ScheduleEvent } from "@/lib/sheets/types";
 
-/** เก็บวันที่ที่ปิดป๊อปอัปไว้ วันถัดไปค่าจะไม่ตรงและป๊อปอัปขึ้นใหม่เอง */
-const STORAGE_KEY = "today-popup-dismissed";
+/** เก็บวันที่ที่กด "วันนี้ไม่ต้องแสดงอีก" วันถัดไปค่าจะไม่ตรงและป๊อปอัปขึ้นใหม่เอง */
+const STORAGE_KEY = "today-popup-hidden";
 const subscribeToNothing = () => () => {};
 
 /** บางเบราว์เซอร์ปิดการเก็บข้อมูลไว้ กรณีนั้นป๊อปอัปจะขึ้นทุกครั้งที่โหลดหน้า */
-function isDismissed(date: string): boolean {
+function isHidden(date: string): boolean {
   try {
-    return [localStorage, sessionStorage].some((s) => s.getItem(STORAGE_KEY) === date);
+    return localStorage.getItem(STORAGE_KEY) === date;
   } catch {
     return false;
   }
 }
 
-function dismiss(date: string, scope: "day" | "visit") {
+function hideForDay(date: string) {
   try {
-    (scope === "day" ? localStorage : sessionStorage).setItem(STORAGE_KEY, date);
+    localStorage.setItem(STORAGE_KEY, date);
   } catch {
     // เก็บไม่ได้ก็ยังปิดป๊อปอัปได้ตามปกติ
   }
@@ -42,19 +42,18 @@ export function TodayPopup({ title, noticeTh, noticeEn, events }: Props) {
 
   useEffect(() => {
     const el = dialog.current;
-    if (hasEvents && el && !el.open && !isDismissed(today)) el.showModal();
+    if (hasEvents && el && !el.open && !isHidden(today)) el.showModal();
   }, [hasEvents, today]);
 
   if (!hasEvents) return null;
   const close = () => dialog.current?.close();
 
   return (
-    // กด Esc ปุ่มปิด หรือพื้นหลัง จบที่ onClose เหมือนกัน
+    // อยู่ใน layout จึงไม่ขึ้นซ้ำตอนเปลี่ยนหน้า ถ้าแค่ปิดจะขึ้นใหม่เมื่อโหลดเว็บอีกครั้ง
     <dialog
       ref={dialog}
       className="today-popup"
       aria-labelledby="today-popup-title"
-      onClose={() => dismiss(today, "visit")}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}
     >
       <div className="today-popup-card">
@@ -77,7 +76,7 @@ export function TodayPopup({ title, noticeTh, noticeEn, events }: Props) {
             type="button"
             className="today-popup-hide"
             onClick={() => {
-              dismiss(today, "day");
+              hideForDay(today);
               close();
             }}
           >
