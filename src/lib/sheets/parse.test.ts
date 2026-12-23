@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
+import { parseArchive, parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
 
 const HEADER = "date,title,location,time,livestream,with,note,note_color";
 
@@ -67,6 +67,20 @@ describe("แท็บอื่น", () => {
   it("ตัดวิดีโอที่ไม่ใช่ลิงก์ YouTube ออก", () => {
     const videos = parseVideos("youtube_link,title\nhttps://www.youtube.com/live/35siYrrXUXY?si=x,Live\nไม่ใช่ลิงก์,X");
     expect(videos).toEqual([{ id: "35siYrrXUXY", url: "https://www.youtube.com/live/35siYrrXUXY?si=x", title: "Live" }]);
+  });
+
+  it("Archive เรียงใหม่ไปเก่า และคลิปไม่มีวันที่อยู่ท้าย", () => {
+    const videos = parseArchive(
+      [
+        "youtube_link,title,category,date",
+        "https://youtu.be/aaaaaaaaaaa,A,Live,-",
+        "https://youtu.be/bbbbbbbbbbb,B,Show,2025-01-02",
+        "https://youtu.be/ccccccccccc,C,Interview,2026-01-02",
+      ].join("\n"),
+    );
+    expect(videos.map((v) => [v.title, v.category, v.date])).toEqual([
+      ["C", "Interview", "2026-01-02"], ["B", "Show", "2025-01-02"], ["A", "Live", ""],
+    ]);
   });
 
   it("ไม่รับลิงก์ javascript: จากชีต", () => {

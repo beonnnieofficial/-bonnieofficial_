@@ -6,7 +6,7 @@ import { getGallery } from "@/lib/sheets/queries";
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = ["", "/series", "/awards", "/youtube", "/contact"];
+  const paths = ["", "/series", "/awards", "/archive", "/youtube", "/contact"];
   if ((await getGallery()).length > 0) paths.push(GALLERY_PATH);
   return paths.map((path) => ({ url: `${siteUrl}${path}` }));
 }

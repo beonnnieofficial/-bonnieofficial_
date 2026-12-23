@@ -1,7 +1,7 @@
 import type { Texts } from "@/config/texts";
 
 /** แท็บเสริมที่เปิดใช้โดยใส่เลข gid ในแท็บ Config เช่น key "series_gid" */
-export type OptionalTab = "series" | "gallery" | "profile" | "menu" | "footer";
+export type OptionalTab = "archive" | "series" | "gallery" | "profile" | "menu" | "footer";
 
 export type SiteConfig = {
   texts: Texts;
@@ -26,6 +26,8 @@ export type ScheduleEvent = {
 
 export type Social = { platform: string; image: string; link: string; followers: string };
 export type Video = { id: string; url: string; title: string };
+/** คลิปสัมภาษณ์ ไลฟ์ และรายการที่ผ่านมาแล้ว date เป็น YYYY-MM-DD หรือว่าง */
+export type ArchiveVideo = Video & { category: string; date: string };
 export type Contact = { platform: string; handle: string; url: string; icon: string };
 export type Award = { award: string; date: string; event: string };
 export type GalleryImage = { image: string; caption: string; date: string };

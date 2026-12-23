@@ -6,6 +6,7 @@ export const homeTabs = [
   { label: "PROFILE", href: "/" },
   { label: "SERIES", href: "/series" },
   { label: "AWARDS", href: "/awards" },
+  { label: "VDO ARCHIVE", href: "/archive" },
 ];
 
 /** ใช้จนกว่าจะเพิ่มแท็บ Menu ในชีต (ดู README) */

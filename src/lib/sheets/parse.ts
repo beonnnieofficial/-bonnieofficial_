@@ -2,7 +2,7 @@ import Papa from "papaparse";
 import { defaultTexts, type Texts } from "@/config/texts";
 import { isExternal, isImageSource, safeUrl, youtubeId } from "@/lib/media";
 import type {
-  Award, Contact, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
+  ArchiveVideo, Award, Contact, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
   ProfileGroup, ScheduleEvent, Series, SiteConfig, Social, Video,
 } from "./types";
 
@@ -29,7 +29,7 @@ export function parseRows(csv: string, requiredColumns: string[]): Row[] {
 /** ในชีตใช้ "-" แทนช่องว่าง */
 const text = (value: string | undefined) => (!value || value === "-" ? "" : value);
 
-const OPTIONAL_TABS: OptionalTab[] = ["series", "gallery", "profile", "menu", "footer"];
+const OPTIONAL_TABS: OptionalTab[] = ["archive", "series", "gallery", "profile", "menu", "footer"];
 
 export function parseConfig(csv: string): SiteConfig {
   const values = new Map<string, string>();
@@ -57,10 +57,12 @@ export function parseBanners(csv: string): string[] {
   return parseRows(csv, ["image_url"]).map((r) => r.image_url).filter(isImageSource);
 }
 
+const isDateKey = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);
+
 export function parseSchedule(csv: string): ScheduleEvent[] {
   return parseRows(csv, ["date", "title"]).flatMap((r) => {
     if (!r.date) return [];
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) {
+    if (!isDateKey(r.date)) {
       console.warn(`[sheets] ข้ามงาน "${r.title}" เพราะวันที่ "${r.date}" ไม่ใช่รูปแบบ YYYY-MM-DD`);
       return [];
     }
@@ -88,11 +90,23 @@ export function parseSocials(csv: string): Social[] {
     }));
 }
 
+function toVideo(r: Row): Video | null {
+  const id = youtubeId(r.youtube_link);
+  return id && safeUrl(r.youtube_link) ? { id, url: r.youtube_link, title: r.title ?? "" } : null;
+}
+
 export function parseVideos(csv: string): Video[] {
-  return parseRows(csv, ["youtube_link", "title"]).flatMap((r) => {
-    const id = youtubeId(r.youtube_link);
-    return id && safeUrl(r.youtube_link) ? [{ id, url: r.youtube_link, title: r.title ?? "" }] : [];
-  });
+  return parseRows(csv, ["youtube_link", "title"]).flatMap((r) => toVideo(r) ?? []);
+}
+
+/** เรียงใหม่ไปเก่า คลิปที่ไม่มีวันที่อยู่ท้ายสุด */
+export function parseArchive(csv: string): ArchiveVideo[] {
+  return parseRows(csv, ["youtube_link", "title", "category", "date"])
+    .flatMap((r) => {
+      const video = toVideo(r);
+      return video ? [{ ...video, category: text(r.category), date: isDateKey(r.date) ? r.date : "" }] : [];
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function parseContacts(csv: string): Contact[] {

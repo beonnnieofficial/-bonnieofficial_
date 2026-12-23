@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FilterBar } from "@/components/ui/filter-bar";
 import { RemoteImage } from "@/components/ui/remote-image";
 import type { Series } from "@/lib/sheets/types";
 
@@ -20,19 +21,7 @@ export function SeriesList({ series }: { series: Series[] }) {
 
   return (
     <>
-      <div className="series-filter-bar">
-        {FILTERS.map((name) => (
-          <button
-            key={name}
-            type="button"
-            className={name === filter ? "series-filter-btn active" : "series-filter-btn"}
-            aria-pressed={name === filter}
-            onClick={() => setFilter(name)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+      <FilterBar options={FILTERS} value={filter} onChange={setFilter} />
       <div className="series-grid">
         {shown.map((s) => (
           <article key={s.title} className="series-card">
