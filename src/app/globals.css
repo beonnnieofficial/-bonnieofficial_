@@ -2198,8 +2198,39 @@ button.day {
   outline-offset: 2px;
 }
 
+.series-filter-btn {
+  white-space: nowrap;
+}
+
+/* ห้าปุ่มให้พอดีหนึ่งแถวบนมือถือ ถ้าจอแคบกว่านั้นจึงขึ้นแถวใหม่ */
+@media (max-width: 768px) {
+  .series-filter-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .series-filter-btn {
+    padding-inline: 13px;
+  }
+}
+
+.archive-group + .archive-group {
+  margin-top: 32px;
+}
+
+.archive-group h2 {
+  margin-bottom: 12px;
+  padding-left: 10px;
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
 .archive-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 4px;

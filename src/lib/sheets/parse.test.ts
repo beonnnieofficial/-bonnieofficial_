@@ -72,15 +72,20 @@ describe("แท็บอื่น", () => {
   it("Archive เรียงใหม่ไปเก่า และคลิปไม่มีวันที่อยู่ท้าย", () => {
     const videos = parseArchive(
       [
-        "youtube_link,title,category,date",
-        "https://youtu.be/aaaaaaaaaaa,A,Live,-",
-        "https://youtu.be/bbbbbbbbbbb,B,Show,2025-01-02",
-        "https://youtu.be/ccccccccccc,C,Interview,2026-01-02",
+        "youtube_link,title,category,event,date",
+        "https://youtu.be/aaaaaaaaaaa,A,Live,,-",
+        "https://youtu.be/bbbbbbbbbbb,B,Press Tour,MoonShadow,2025-01-02",
+        "https://youtu.be/ccccccccccc,C,Interview,-,2026-01-02",
       ].join("\n"),
     );
-    expect(videos.map((v) => [v.title, v.category, v.date])).toEqual([
-      ["C", "Interview", "2026-01-02"], ["B", "Show", "2025-01-02"], ["A", "Live", ""],
+    expect(videos.map((v) => [v.title, v.category, v.event, v.date])).toEqual([
+      ["C", "Interview", "", "2026-01-02"], ["B", "Press Tour", "MoonShadow", "2025-01-02"], ["A", "Live", "", ""],
     ]);
+  });
+
+  it("Archive ใช้ได้แม้ยังไม่มีคอลัมน์ event", () => {
+    const csv = "youtube_link,title,category,date\nhttps://youtu.be/aaaaaaaaaaa,A,Live,2026-01-01";
+    expect(parseArchive(csv)[0].event).toBe("");
   });
 
   it("ไม่รับลิงก์ javascript: จากชีต", () => {

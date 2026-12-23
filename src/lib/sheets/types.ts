@@ -26,8 +26,8 @@ export type ScheduleEvent = {
 
 export type Social = { platform: string; image: string; link: string; followers: string };
 export type Video = { id: string; url: string; title: string };
-/** คลิปสัมภาษณ์ ไลฟ์ และรายการที่ผ่านมาแล้ว date เป็น YYYY-MM-DD หรือว่าง */
-export type ArchiveVideo = Video & { category: string; date: string };
+/** คลิปย้อนหลัง event คือชื่องานของหมวด Press Tour, date เป็น YYYY-MM-DD หรือว่าง */
+export type ArchiveVideo = Video & { category: string; event: string; date: string };
 export type Contact = { platform: string; handle: string; url: string; icon: string };
 export type Award = { award: string; date: string; event: string };
 export type GalleryImage = { image: string; caption: string; date: string };

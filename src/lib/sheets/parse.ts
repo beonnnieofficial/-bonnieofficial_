@@ -104,7 +104,13 @@ export function parseArchive(csv: string): ArchiveVideo[] {
   return parseRows(csv, ["youtube_link", "title", "category", "date"])
     .flatMap((r) => {
       const video = toVideo(r);
-      return video ? [{ ...video, category: text(r.category), date: isDateKey(r.date) ? r.date : "" }] : [];
+      if (!video) return [];
+      return [{
+        ...video,
+        category: text(r.category),
+        event: text(r.event),
+        date: isDateKey(r.date) ? r.date : "",
+      }];
     })
     .sort((a, b) => b.date.localeCompare(a.date));
 }

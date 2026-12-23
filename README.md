@@ -44,7 +44,7 @@ npm run dev
 | Socials | `platform, image_url, link, followers` | SOCIAL MEDIA |
 | Videos, Youtube | `youtube_link, title` | OFFICIAL VIDEO, หน้า YouTube |
 | Awards | `award, date, event` | รางวัล |
-| Archive | `youtube_link, title, category, date` | แท็บ VDO ARCHIVE |
+| Archive | `youtube_link, title, category, event, date` | แท็บ VDO ARCHIVE |
 | Contact | `platform, handle, url, icon` | หน้า Contact |
 | Series | `title, year, role, image_url, watch, trailer, image_position` | หน้า Series |
 | Gallery | `image_url, caption, date` | หน้า Gallery |
@@ -54,7 +54,7 @@ npm run dev
 
 - Config: key ของข้อความทั้งหมดอยู่ใน `src/config/texts.ts` รูปโปรไฟล์ใช้ key `profile_img_1`
 - Config: `popup_enabled` ใส่ `no` เพื่อปิดป๊อปอัปงานวันนี้ เว้นว่างหรือไม่มีแถวนี้คือเปิด หัวข้อป๊อปอัปแก้ที่ `popup_title`
-- Archive: `category` ใช้ `Interview`, `Live` หรือ `Show` เรียงจาก `date` ใหม่ไปเก่าให้เอง
+- Archive: `category` ใช้ `Interview`, `Live`, `Show` หรือ `Press Tour` ช่อง `event` ใส่ชื่องานเฉพาะ Press Tour (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) เรียงจาก `date` ใหม่ไปเก่าให้เอง
 - Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`
 - Profile: `section` ใช้ `info`, `color`, `food` หรือ `hobby` ช่อง `color` ใส่รหัสสี เช่น `#7a2bb5`
 - Menu: `icon` ใช้ `home`, `youtube`, `gallery`, `contact`, `income` หรือ `food` ชื่ออื่นจะเป็นรูปลิงก์ เมนู GALLERY ซ่อนเองจนกว่าจะมีรูป
