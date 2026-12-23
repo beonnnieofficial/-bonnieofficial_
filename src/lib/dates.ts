@@ -20,6 +20,13 @@ export function localToday(): string {
   return dateKey(now.getFullYear(), now.getMonth(), now.getDate());
 }
 
-export function bangkokToday(): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** วันที่ตามเวลาไทย เลื่อนไปข้างหน้าหรือย้อนหลังได้ตาม offsetDays */
+export function bangkokDate(offsetDays: number): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(
+    Date.now() + offsetDays * DAY_MS,
+  );
 }
+
+export const bangkokToday = () => bangkokDate(0);

@@ -4,6 +4,7 @@ import { fallbackFooter } from "@/config/footer";
 import { fallbackMenu } from "@/config/navigation";
 import { fallbackProfile } from "@/config/profile";
 import { fallbackSeries } from "@/config/series";
+import { bangkokDate } from "@/lib/dates";
 import { fetchTab } from "./client";
 import {
   parseAwards, parseBanners, parseConfig, parseContacts, parseFooter, parseGallery,
@@ -26,6 +27,16 @@ const GID = {
 export const getConfig = cache(async () => parseConfig(await fetchTab(GID.config)));
 export const getBanners = async () => parseBanners(await fetchTab(GID.slider));
 export const getSchedule = async () => parseSchedule(await fetchTab(GID.schedule));
+
+/**
+ * งานสำหรับป๊อปอัป ส่งเผื่อล่วงหน้าหนึ่งสัปดาห์
+ * เพราะหน้าที่สร้างไว้อาจถูกเปิดในวันถัดไปก่อนที่เว็บจะดึงชีตรอบใหม่
+ */
+export async function getPopupEvents() {
+  const [from, to] = [bangkokDate(-1), bangkokDate(7)];
+  return (await getSchedule()).filter((event) => event.date >= from && event.date <= to);
+}
+
 export const getSocials = async () => parseSocials(await fetchTab(GID.socials));
 export const getOfficialVideos = async () => parseVideos(await fetchTab(GID.videos));
 export const getChannelVideos = async () => parseVideos(await fetchTab(GID.youtube));

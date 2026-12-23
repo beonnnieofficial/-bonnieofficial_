@@ -57,6 +57,13 @@ describe("แท็บอื่น", () => {
     expect(config.gids).toEqual({ series: "123" });
   });
 
+  it.each([["", true], ["yes", true], ["no", false], ["FALSE", false], ["Off", false]])(
+    "popup_enabled = \"%s\" ได้ %s",
+    (value, expected) => {
+      expect(parseConfig(`key,value\npopup_enabled,${value}`).popupEnabled).toBe(expected);
+    },
+  );
+
   it("ตัดวิดีโอที่ไม่ใช่ลิงก์ YouTube ออก", () => {
     const videos = parseVideos("youtube_link,title\nhttps://www.youtube.com/live/35siYrrXUXY?si=x,Live\nไม่ใช่ลิงก์,X");
     expect(videos).toEqual([{ id: "35siYrrXUXY", url: "https://www.youtube.com/live/35siYrrXUXY?si=x", title: "Live" }]);

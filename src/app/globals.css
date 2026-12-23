@@ -2322,6 +2322,107 @@ button.day {
   right: 12px;
 }
 
+/* ป๊อปอัปงานวันนี้ */
+.today-popup {
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(680px, calc(100dvh - 48px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 20px 60px rgba(60, 10, 110, 0.35);
+  overflow: hidden;
+}
+
+.today-popup::backdrop {
+  background: rgba(20, 0, 40, 0.6);
+}
+
+html:has(.today-popup[open]) {
+  overflow: hidden;
+}
+
+.today-popup-card {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.today-popup-head {
+  position: relative;
+  padding: 16px 56px 14px 20px;
+  background: linear-gradient(110deg, #e9a6ff, #a24bff);
+  color: #fff;
+}
+
+.today-popup-head h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow: 0 1px 6px rgba(80, 0, 140, 0.45);
+}
+
+.today-popup-head p {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(80, 0, 140, 0.45);
+}
+
+.today-popup-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.today-popup-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 16px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.today-popup-body .schedule-detail-notice {
+  margin-top: 14px;
+}
+
+.today-popup-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #eadcff;
+}
+
+.today-popup-actions button {
+  flex: 1;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.today-popup-hide {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.today-popup-close {
+  background: var(--color-primary);
+  color: #fff;
+}
+
 /* การ์ดโปรไฟล์: เดิมคอลัมน์ขวาถูกตัดขอบเมื่อจอกว้างไม่ถึงประมาณ 1500px */
 .profile-about-block p strong {
   max-width: 100%;

@@ -4,11 +4,12 @@ import "./globals.css";
 import { Banner } from "@/components/layout/banner";
 import { Footer } from "@/components/layout/footer";
 import { Sidebar } from "@/components/layout/sidebar";
+import { TodayPopup } from "@/components/layout/today-popup";
 import { GALLERY_PATH } from "@/config/navigation";
 import { siteUrl } from "@/config/site";
 import { lineSeed } from "@/lib/fonts";
 import { imageUrl } from "@/lib/media";
-import { getBanners, getConfig, getFooter, getGallery, getMenu } from "@/lib/sheets/queries";
+import { getBanners, getConfig, getFooter, getGallery, getMenu, getPopupEvents } from "@/lib/sheets/queries";
 
 /** ทุกหน้าดึงข้อมูลจากชีตใหม่ทุก 5 นาที */
 export const revalidate = 300;
@@ -29,8 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [config, banners, gallery, menu, footer] = await Promise.all([
-    getConfig(), getBanners(), getGallery(), getMenu(), getFooter(),
+  const [config, banners, gallery, menu, footer, popupEvents] = await Promise.all([
+    getConfig(), getBanners(), getGallery(), getMenu(), getFooter(), getPopupEvents(),
   ]);
   const nav = gallery.length > 0 ? menu : menu.filter((item) => item.href !== GALLERY_PATH);
 
@@ -46,6 +47,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main className="content">{children}</main>
         </div>
         <Footer content={footer} />
+        {config.popupEnabled ? (
+          <TodayPopup
+            title={config.texts.popup_title}
+            noticeTh={config.texts.schedule_notice_th}
+            noticeEn={config.texts.schedule_notice_en}
+            events={popupEvents}
+          />
+        ) : null}
       </body>
     </html>
   );

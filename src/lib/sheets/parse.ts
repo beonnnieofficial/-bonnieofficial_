@@ -45,7 +45,12 @@ export function parseConfig(csv: string): SiteConfig {
     const gid = values.get(`${tab}_gid`);
     if (gid && /^\d+$/.test(gid)) gids[tab] = gid;
   }
-  return { texts, profileImage: safeUrl(values.get("profile_img_1") ?? ""), gids };
+  return {
+    texts,
+    profileImage: safeUrl(values.get("profile_img_1") ?? ""),
+    popupEnabled: !/^(no|off|false|0)$/i.test(values.get("popup_enabled") ?? ""),
+    gids,
+  };
 }
 
 export function parseBanners(csv: string): string[] {

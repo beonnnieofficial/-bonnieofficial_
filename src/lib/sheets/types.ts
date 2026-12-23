@@ -6,6 +6,7 @@ export type OptionalTab = "series" | "gallery" | "profile" | "menu" | "footer";
 export type SiteConfig = {
   texts: Texts;
   profileImage: string;
+  popupEnabled: boolean;
   /** ไม่มีค่า = ยังไม่ได้เพิ่มแท็บนั้นในชีต */
   gids: Partial<Record<OptionalTab, string>>;
 };

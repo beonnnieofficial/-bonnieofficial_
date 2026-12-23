@@ -13,6 +13,7 @@ export const defaultTexts = {
   heading_youtube: "YOUTUBE",
   heading_gallery: "GALLERY",
   heading_contact: "CONTACT US",
+  popup_title: "งานวันนี้ / Today's Schedule",
   series_title: "Bonnie’s Series",
   series_description: "ผลงานการแสดงซีรี่ย์ของบอนนี่ ภัทราภัสร์ ทั้งบทบาทนักแสดงนำและนักแสดงสมทบ",
   schedule_notice_th:
