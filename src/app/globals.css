@@ -2233,6 +2233,43 @@ button.day {
   scroll-margin-top: 16px;
 }
 
+.sub-filters {
+  display: flex;
+  gap: 22px;
+  margin: -8px 0 20px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sub-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.sub-filters button {
+  flex: none;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sub-filters button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.sub-filters span {
+  font-weight: 500;
+  opacity: .6;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;

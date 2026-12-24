@@ -8,9 +8,14 @@ import { formatDateKey } from "@/lib/dates";
 import type { ArchiveVideo } from "@/lib/sheets/types";
 import { VideoSlider } from "./video-slider";
 
-/** หมวดเดียวที่แบ่งย่อยเป็นงาน ๆ จากคอลัมน์ event */
+/** แบ่งย่อยเป็นงาน ๆ ตามชื่อในคอลัมน์ event */
 const PRESS_TOUR = "Press Tour";
-const FILTERS = ["All", "Interview", "Live", "Show", PRESS_TOUR];
+const ALL = "All";
+const LIVE = "Live";
+const OTHER = "Other";
+/** หมวดย่อยของ Live ชื่อต้องตรงกับคอลัมน์ event ถ้าว่างหรือไม่ตรงจะอยู่ใน Other */
+const LIVE_TYPES = ["GMMTV Live House", "GMMTV Live", "GMMTV Official", OTHER];
+const FILTERS = [ALL, "Interview", LIVE, "Show", PRESS_TOUR];
 
 /** คอมแถวละ 4 คลิป 3 แถว */
 const PAGE_SIZE = 12;
@@ -19,6 +24,9 @@ const ROW_SIZE = 4;
 
 const isIn = (video: ArchiveVideo, category: string) =>
   video.category.toLowerCase() === category.toLowerCase();
+
+const liveType = (video: ArchiveVideo) =>
+  LIVE_TYPES.find((type) => type.toLowerCase() === video.event.toLowerCase()) ?? OTHER;
 
 /** videos เรียงใหม่ไปเก่ามาแล้ว งานที่มีคลิปใหม่สุดจึงอยู่บนสุด คลิปที่ไม่มีชื่องานอยู่ท้าย */
 function groupByEvent(videos: ArchiveVideo[]): [event: string, videos: ArchiveVideo[]][] {
@@ -53,14 +61,25 @@ function VideoGrid({ videos, showEvent }: { videos: ArchiveVideo[]; showEvent?: 
 }
 
 export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState(ALL);
+  const [subFilter, setSubFilter] = useState(ALL);
   const [page, setPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);
-  const shown = filter === "All" ? videos : videos.filter((video) => isIn(video, filter));
+  const inFilter = filter === ALL ? videos : videos.filter((video) => isIn(video, filter));
+  const inLiveType = (type: string) =>
+    type === ALL ? inFilter : inFilter.filter((video) => liveType(video) === type);
+  const shown = filter === LIVE ? inLiveType(subFilter) : inFilter;
 
   function choose(next: string) {
     setFilter(next);
+    setSubFilter(ALL);
     setPage(1);
+  }
+
+  function chooseLiveType(next: string, button: HTMLButtonElement) {
+    setSubFilter(next);
+    setPage(1);
+    button.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   function goTo(next: number) {
@@ -98,6 +117,20 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
   return (
     <div className="archive-list" ref={top}>
       <FilterBar options={FILTERS} value={filter} onChange={choose} />
+      {filter === LIVE ? (
+        <div className="sub-filters" role="group" aria-label="หมวดย่อยของ Live">
+          {[ALL, ...LIVE_TYPES].map((type) => (
+            <button
+              key={type}
+              type="button"
+              aria-pressed={type === subFilter}
+              onClick={(e) => chooseLiveType(type, e.currentTarget)}
+            >
+              {type} <span>{inLiveType(type).length}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
       {content}
     </div>
   );

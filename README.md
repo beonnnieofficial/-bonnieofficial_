@@ -56,7 +56,7 @@ npm run dev
 - Config: key ของข้อความทั้งหมดอยู่ใน `src/config/texts.ts` รูปโปรไฟล์ใช้ key `profile_img_1`
 - Config: `popup_enabled` ใส่ `no` เพื่อปิดป๊อปอัปงานวันนี้ เว้นว่างหรือไม่มีแถวนี้คือเปิด หัวข้อป๊อปอัปแก้ที่ `popup_title`
 - Posts: ลิงก์โพสต์ X, `category` ใช้ `X`, `Instagram Post`, `Instagram Story`, `IG Broadcast`, `TikTok`, `Weibo` หรือ `Other` ช่อง `date` เว้นว่างได้ เว็บจะใช้วันที่โพสต์ลง X เปิดมาเห็นเฉพาะโพสต์ของวันล่าสุดในแต่ละหมวด ที่เหลือกดแสดงเพิ่มเติม
-- Archive: `category` ใช้ `Interview`, `Live`, `Show` หรือ `Press Tour` ช่อง `event` ใส่ชื่องานเฉพาะ Press Tour (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) เรียงจาก `date` ใหม่ไปเก่าให้เอง แสดงหน้าละ 12 คลิป ยกเว้น Press Tour ที่แสดงครบทุกงาน (งานที่มีเกิน 4 คลิปเลื่อนซ้ายขวา)
+- Archive: `category` ใช้ `Interview`, `Live`, `Show` หรือ `Press Tour` ช่อง `event` ของ Press Tour ใส่ชื่องาน (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) ของ Live ใส่หมวดย่อย `GMMTV Live House`, `GMMTV Live`, `GMMTV Official` หรือ `Other` (เว้นว่าง = Other) เรียงจาก `date` ใหม่ไปเก่าให้เอง แสดงหน้าละ 12 คลิป ยกเว้น Press Tour ที่แสดงครบทุกงาน (งานที่มีเกิน 4 คลิปเลื่อนซ้ายขวา)
 - Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`
 - Profile: `section` ใช้ `info`, `color`, `food` หรือ `hobby` ช่อง `color` ใส่รหัสสี เช่น `#7a2bb5`
 - Menu: `icon` ใช้ `home`, `youtube`, `gallery`, `contact`, `income` หรือ `food` ชื่ออื่นจะเป็นรูปลิงก์ เมนู GALLERY ซ่อนเองจนกว่าจะมีรูป
