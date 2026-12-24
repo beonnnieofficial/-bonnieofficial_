@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { Banner } from "@/components/layout/banner";
 import { Footer } from "@/components/layout/footer";
 import { Sidebar } from "@/components/layout/sidebar";
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main className="content">{children}</main>
         </div>
         <Footer content={footer} />
+        <BackToTop />
         {config.popupEnabled ? (
           <TodayPopup
             title={config.texts.popup_title}
