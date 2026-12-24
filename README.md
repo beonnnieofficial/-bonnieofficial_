@@ -45,6 +45,7 @@ npm run dev
 | Videos, Youtube | `youtube_link, title` | OFFICIAL VIDEO, หน้า YouTube |
 | Awards | `award, date, event` | รางวัล |
 | Archive | `youtube_link, title, category, event, date` | แท็บ VDO ARCHIVE |
+| Posts | `x_link, category, date` | แท็บ SOCIAL ARCHIVE |
 | Contact | `platform, handle, url, icon` | หน้า Contact |
 | Series | `title, year, role, image_url, watch, trailer, image_position` | หน้า Series |
 | Gallery | `image_url, caption, date` | หน้า Gallery |
@@ -54,18 +55,19 @@ npm run dev
 
 - Config: key ของข้อความทั้งหมดอยู่ใน `src/config/texts.ts` รูปโปรไฟล์ใช้ key `profile_img_1`
 - Config: `popup_enabled` ใส่ `no` เพื่อปิดป๊อปอัปงานวันนี้ เว้นว่างหรือไม่มีแถวนี้คือเปิด หัวข้อป๊อปอัปแก้ที่ `popup_title`
+- Posts: ลิงก์โพสต์ X, `category` ใช้ `X`, `Instagram Post`, `Instagram Story`, `TikTok`, `Weibo` หรือ `Other` ช่อง `date` เว้นว่างได้ เว็บจะใช้วันที่โพสต์ลง X
 - Archive: `category` ใช้ `Interview`, `Live`, `Show` หรือ `Press Tour` ช่อง `event` ใส่ชื่องานเฉพาะ Press Tour (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) เรียงจาก `date` ใหม่ไปเก่าให้เอง
 - Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`
 - Profile: `section` ใช้ `info`, `color`, `food` หรือ `hobby` ช่อง `color` ใส่รหัสสี เช่น `#7a2bb5`
 - Menu: `icon` ใช้ `home`, `youtube`, `gallery`, `contact`, `income` หรือ `food` ชื่ออื่นจะเป็นรูปลิงก์ เมนู GALLERY ซ่อนเองจนกว่าจะมีรูป
 - Footer: `section` เป็น `social` คือแถวไอคอน นอกนั้นคือชื่อหัวข้อคอลัมน์
 
-### เปิดใช้แท็บ Archive, Series, Gallery, Profile, Menu และ Footer
+### เปิดใช้แท็บ Archive, Posts, Series, Gallery, Profile, Menu และ Footer
 
 แท็บเหล่านี้ต้องบอกเลขให้เว็บรู้จักหนึ่งครั้ง
 
 1. เปิดแท็บนั้น แล้วดูเลขหลัง `gid=` ใน URL ของ Google Sheets
-2. ใส่เลขในแท็บ Config ที่ key `archive_gid`, `series_gid`, `gallery_gid`, `profile_gid`, `menu_gid` หรือ `footer_gid`
+2. ใส่เลขในแท็บ Config ที่ key `archive_gid`, `posts_gid`, `series_gid`, `gallery_gid`, `profile_gid`, `menu_gid` หรือ `footer_gid`
 
 ถ้ายังไม่ใส่เลข แท็บว่าง หรือเลขผิด เว็บจะใช้ค่าสำรองใน `src/config/`
 
@@ -76,7 +78,7 @@ npm run dev
 ```text
 src/
 ├─ app/          หน้าเว็บ: หนึ่งโฟลเดอร์คือหนึ่ง URL
-│  └─ (home)/    /, /series, /awards, /archive ที่ใช้แถบแท็บร่วมกัน
+│  └─ (home)/    /, /series, /awards, /archive, /social ที่ใช้แถบแท็บร่วมกัน
 ├─ components/   ชิ้นส่วนที่ใช้หลายหน้า
 ├─ config/       ค่าสำรองเมื่อไม่มีข้อมูลในชีต
 ├─ fonts/

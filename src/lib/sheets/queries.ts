@@ -8,7 +8,7 @@ import { bangkokDate } from "@/lib/dates";
 import { fetchTab } from "./client";
 import {
   parseArchive, parseAwards, parseBanners, parseConfig, parseContacts, parseFooter, parseGallery,
-  parseMenu, parseProfile, parseSchedule, parseSeries, parseSocials, parseVideos,
+  parseMenu, parsePosts, parseProfile, parseSchedule, parseSeries, parseSocials, parseVideos,
 } from "./parse";
 import type { OptionalTab } from "./types";
 
@@ -67,6 +67,7 @@ async function optionalTab<T>(
 const noRows = (rows: unknown[]) => rows.length === 0;
 
 export const getArchive = () => optionalTab("archive", parseArchive, noRows, []);
+export const getPosts = () => optionalTab("posts", parsePosts, noRows, []);
 export const getSeries = () => optionalTab("series", parseSeries, noRows, fallbackSeries);
 export const getGallery = () => optionalTab("gallery", parseGallery, noRows, []);
 export const getMenu = () => optionalTab("menu", parseMenu, noRows, fallbackMenu);

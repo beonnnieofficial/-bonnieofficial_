@@ -22,11 +22,17 @@ export function localToday(): string {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+const toBangkokDate = (time: number) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(time);
+
 /** วันที่ตามเวลาไทย เลื่อนไปข้างหน้าหรือย้อนหลังได้ตาม offsetDays */
-export function bangkokDate(offsetDays: number): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(
-    Date.now() + offsetDays * DAY_MS,
-  );
+export const bangkokDate = (offsetDays: number) => toBangkokDate(Date.now() + offsetDays * DAY_MS);
+
+const X_EPOCH_MS = 1288834974657;
+
+/** เลขโพสต์ของ X มีเวลาที่โพสต์อยู่ในตัว ยกเว้นโพสต์ก่อนปลายปี 2010 ที่เลขยังสั้น */
+export function xPostDate(id: string): string {
+  return id.length < 15 ? "" : toBangkokDate(Number(BigInt(id) >> BigInt(22)) + X_EPOCH_MS);
 }
 
 export const bangkokToday = () => bangkokDate(0);

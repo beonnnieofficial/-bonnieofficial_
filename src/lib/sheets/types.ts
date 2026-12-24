@@ -1,7 +1,7 @@
 import type { Texts } from "@/config/texts";
 
 /** แท็บเสริมที่เปิดใช้โดยใส่เลข gid ในแท็บ Config เช่น key "series_gid" */
-export type OptionalTab = "archive" | "series" | "gallery" | "profile" | "menu" | "footer";
+export type OptionalTab = "archive" | "posts" | "series" | "gallery" | "profile" | "menu" | "footer";
 
 export type SiteConfig = {
   texts: Texts;
@@ -28,6 +28,8 @@ export type Social = { platform: string; image: string; link: string; followers:
 export type Video = { id: string; url: string; title: string };
 /** คลิปย้อนหลัง event คือชื่องานของหมวด Press Tour, date เป็น YYYY-MM-DD หรือว่าง */
 export type ArchiveVideo = Video & { category: string; event: string; date: string };
+/** โพสต์บน X, category บอกว่าต้นทางมาจากช่องทางไหน */
+export type SocialPost = { id: string; url: string; category: string; date: string };
 export type Contact = { platform: string; handle: string; url: string; icon: string };
 export type Award = { award: string; date: string; event: string };
 export type GalleryImage = { image: string; caption: string; date: string };

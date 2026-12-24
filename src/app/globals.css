@@ -57,6 +57,7 @@ body {
   min-height: 100vh;
   color: var(--color-text);
   overflow-x: hidden;
+  overflow-x: clip; /* hidden ทำให้ position: sticky ในหน้าไม่ทำงาน */
 }
 
 button,
@@ -2250,6 +2251,151 @@ button.day {
   margin-top: 4px;
   color: var(--color-text-muted);
   font-size: var(--text-xs);
+}
+
+/* SOCIAL ARCHIVE: คอมมีกล่องหมวดค้างอยู่ขวา จอเล็กเป็นปุ่มแถวเดียวเลื่อนซ้ายขวา */
+.post-layout {
+  scroll-margin-top: 16px;
+}
+
+.post-filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 2px 32px 14px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+}
+
+.post-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.post-filters .series-filter-btn {
+  flex: none;
+}
+
+.post-filters-title,
+.post-count {
+  display: none;
+}
+
+.post-feed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  max-width: 550px;
+  margin: 0 auto 32px;
+}
+
+.post-link {
+  margin-left: auto;
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.post-link:hover {
+  text-decoration: underline;
+}
+
+.post-more {
+  justify-self: center;
+  padding: 10px 28px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.x-post .twitter-tweet {
+  margin: 0 !important;
+}
+
+.x-post-note {
+  display: grid;
+  place-items: center;
+  min-height: 110px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.x-post.loading .x-post-note {
+  min-height: 320px;
+}
+
+.x-post.loading > div {
+  height: 0;
+  overflow: hidden;
+}
+
+.x-post.failed > div {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 550px) minmax(220px, 320px);
+    gap: 32px;
+    justify-content: center;
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  .post-feed {
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+
+  .post-filters {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: 16px;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #e9dcf8;
+    border-radius: 16px;
+    background: #fff;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .post-filters-title {
+    display: block;
+    margin: 0 0 8px 14px;
+    color: var(--color-primary);
+    font-weight: 800;
+    line-height: 1.6;
+  }
+
+  .post-filters .series-filter-btn {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+
+  .post-filters .series-filter-btn:not(.active, :hover) {
+    background: none;
+    color: #666;
+  }
+
+  .post-count {
+    display: inline;
+    opacity: .6;
+  }
 }
 
 .event-empty .event-item-date {

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { imageUrl, youtubeId } from "./media";
+import { imageUrl, xPostId, youtubeId } from "./media";
 
 it.each([
   "https://drive.google.com/file/d/1wDxvVicdj9cdcXzxXG3m3XqFjQ3_xFst/view?usp=sharing",
@@ -18,4 +18,13 @@ it.each([
   ["https://example.com", null],
 ])("หา id ของ YouTube: %s", (url, id) => {
   expect(youtubeId(url)).toBe(id);
+});
+
+it.each([
+  ["https://x.com/beonnnie/status/1629307668568633344?s=20", "1629307668568633344"],
+  ["https://twitter.com/i/web/status/1629307668568633344", "1629307668568633344"],
+  ["https://x.com/beonnnie", null],
+  ["https://fakex.com/a/status/123", null],
+])("หา id ของโพสต์ X: %s", (url, id) => {
+  expect(xPostId(url)).toBe(id);
 });

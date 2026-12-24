@@ -1,9 +1,10 @@
 import Papa from "papaparse";
 import { defaultTexts, type Texts } from "@/config/texts";
-import { isExternal, isImageSource, safeUrl, youtubeId } from "@/lib/media";
+import { xPostDate } from "@/lib/dates";
+import { isExternal, isImageSource, safeUrl, xPostId, youtubeId } from "@/lib/media";
 import type {
   ArchiveVideo, Award, Contact, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
-  ProfileGroup, ScheduleEvent, Series, SiteConfig, Social, Video,
+  ProfileGroup, ScheduleEvent, Series, SiteConfig, Social, SocialPost, Video,
 } from "./types";
 
 type Row = Record<string, string>;
@@ -29,7 +30,7 @@ export function parseRows(csv: string, requiredColumns: string[]): Row[] {
 /** ในชีตใช้ "-" แทนช่องว่าง */
 const text = (value: string | undefined) => (!value || value === "-" ? "" : value);
 
-const OPTIONAL_TABS: OptionalTab[] = ["archive", "series", "gallery", "profile", "menu", "footer"];
+const OPTIONAL_TABS: OptionalTab[] = ["archive", "posts", "series", "gallery", "profile", "menu", "footer"];
 
 export function parseConfig(csv: string): SiteConfig {
   const values = new Map<string, string>();
@@ -113,6 +114,20 @@ export function parseArchive(csv: string): ArchiveVideo[] {
       }];
     })
     .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** ถ้าไม่ใส่วันที่จะใช้วันที่โพสต์ลง X เรียงใหม่ไปเก่า และตัดแถวที่ใส่ซ้ำ */
+export function parsePosts(csv: string): SocialPost[] {
+  const posts = new Map<string, SocialPost>();
+  for (const r of parseRows(csv, ["x_link", "category"])) {
+    const id = xPostId(r.x_link);
+    if (!id) continue;
+    const category = text(r.category);
+    const key = `${id}-${category}`;
+    const date = isDateKey(r.date ?? "") ? r.date : xPostDate(id);
+    if (!posts.has(key)) posts.set(key, { id, url: r.x_link, category, date });
+  }
+  return [...posts.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function parseContacts(csv: string): Contact[] {

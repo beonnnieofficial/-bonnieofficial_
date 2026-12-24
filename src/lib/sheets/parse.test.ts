@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { parseArchive, parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
+import { parseArchive, parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parsePosts, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
 
 const HEADER = "date,title,location,time,livestream,with,note,note_color";
 
@@ -86,6 +86,19 @@ describe("แท็บอื่น", () => {
   it("Archive ใช้ได้แม้ยังไม่มีคอลัมน์ event", () => {
     const csv = "youtube_link,title,category,date\nhttps://youtu.be/aaaaaaaaaaa,A,Live,2026-01-01";
     expect(parseArchive(csv)[0].event).toBe("");
+  });
+
+  it("Posts ใช้วันที่จากเลขโพสต์เมื่อไม่ได้ใส่ ตัดแถวซ้ำ และข้ามลิงก์ที่ไม่ใช่โพสต์ X", () => {
+    const posts = parsePosts(
+      [
+        "x_link,category,date",
+        "https://x.com/a/status/1629307668568633344,X,",
+        "https://x.com/a/status/1629307668568633344,X,",
+        "https://x.com/a/status/1683920951807971329,TikTok,2020-01-01",
+        "https://www.instagram.com/p/abc/,Instagram Post,2026-01-01",
+      ].join("\n"),
+    );
+    expect(posts.map((p) => [p.category, p.date])).toEqual([["X", "2023-02-25"], ["TikTok", "2020-01-01"]]);
   });
 
   it("ไม่รับลิงก์ javascript: จากชีต", () => {

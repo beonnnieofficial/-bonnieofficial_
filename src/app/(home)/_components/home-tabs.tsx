@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { homeTabs } from "@/config/navigation";
 
 export function HomeTabs() {
   const pathname = usePathname();
+  const row = useRef<HTMLElement>(null);
+
+  // บนมือถือแถบแท็บยาวเกินจอ เลื่อนให้เห็นแท็บที่เปิดอยู่
+  useEffect(() => {
+    const active = row.current?.querySelector<HTMLElement>(".tab.active");
+    if (!row.current || !active) return;
+    const offset = active.getBoundingClientRect().left - row.current.getBoundingClientRect().left;
+    row.current.scrollLeft += offset - (row.current.clientWidth - active.offsetWidth) / 2;
+  }, [pathname]);
+
   return (
-    <nav className="tabs-row" aria-label="ข้อมูลบอนนี่">
+    <nav className="tabs-row" aria-label="ข้อมูลบอนนี่" ref={row}>
       {homeTabs.map(({ label, href }) => (
         <Link
           key={href}
