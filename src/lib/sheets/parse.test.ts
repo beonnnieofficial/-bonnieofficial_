@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { parseArchive, parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parsePosts, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
+import { parseArchive, parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parsePosts, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos, splitList } from "./parse";
 
 const HEADER = "date,title,location,time,livestream,with,note,note_color";
 
@@ -99,6 +99,10 @@ describe("แท็บอื่น", () => {
       ].join("\n"),
     );
     expect(posts.map((p) => [p.category, p.date])).toEqual([["X", "2023-02-25"], ["TikTok", "2020-01-01"]]);
+  });
+
+  it("แยกรายการหมวด ตัดช่องว่างและชื่อซ้ำ", () => {
+    expect(splitList("X, Broadcast ,, x,TikTok")).toEqual(["X", "Broadcast", "TikTok"]);
   });
 
   it("ไม่รับลิงก์ javascript: จากชีต", () => {

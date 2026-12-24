@@ -5,16 +5,16 @@ import { XPost } from "@/components/ui/x-post";
 import { formatDateKey } from "@/lib/dates";
 import type { SocialPost } from "@/lib/sheets/types";
 
-const CATEGORIES = ["All", "X", "Instagram Post", "Instagram Story", "TikTok", "Weibo", "Other"];
+const ALL = "All";
 const PAGE_SIZE = 12;
 
 const inCategory = (posts: SocialPost[], category: string) =>
-  category === "All"
+  category === ALL
     ? posts
     : posts.filter((post) => post.category.toLowerCase() === category.toLowerCase());
 
-export function PostList({ posts }: { posts: SocialPost[] }) {
-  const [category, setCategory] = useState("All");
+export function PostList({ posts, categories }: { posts: SocialPost[]; categories: string[] }) {
+  const [category, setCategory] = useState(ALL);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const top = useRef<HTMLDivElement>(null);
   const matching = inCategory(posts, category);
@@ -31,7 +31,7 @@ export function PostList({ posts }: { posts: SocialPost[] }) {
     <div className="post-layout" ref={top}>
       <div className="post-filters" role="group" aria-label="หมวด">
         <p className="post-filters-title">หมวด</p>
-        {CATEGORIES.map((option) => (
+        {[ALL, ...categories.filter((name) => name.toLowerCase() !== "all")].map((option) => (
           <button
             key={option}
             type="button"
