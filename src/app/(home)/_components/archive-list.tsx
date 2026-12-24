@@ -11,11 +11,13 @@ import { VideoSlider } from "./video-slider";
 /** แบ่งย่อยเป็นงาน ๆ ตามชื่อในคอลัมน์ event */
 const PRESS_TOUR = "Press Tour";
 const ALL = "All";
-const LIVE = "Live";
 const OTHER = "Other";
-/** หมวดย่อยของ Live ชื่อต้องตรงกับคอลัมน์ event ถ้าว่างหรือไม่ตรงจะอยู่ใน Other */
-const LIVE_TYPES = ["GMMTV Live House", "GMMTV Live", "GMMTV Official", OTHER];
-const FILTERS = [ALL, "Interview", LIVE, "Show", PRESS_TOUR];
+const FILTERS = [ALL, "Interview", "Live", "Show", PRESS_TOUR];
+/** หมวดย่อย ชื่อต้องตรงกับคอลัมน์ event ถ้าว่างหรือไม่ตรงจะอยู่ใน Other */
+const SUB_FILTERS: Record<string, string[]> = {
+  Live: ["GMMTV Live House", "GMMTV Live", "GMMTV Official", OTHER],
+  Show: ["Conversations", "Song", "Kazz", OTHER],
+};
 
 /** คอมแถวละ 4 คลิป 3 แถว */
 const PAGE_SIZE = 12;
@@ -25,8 +27,8 @@ const ROW_SIZE = 4;
 const isIn = (video: ArchiveVideo, category: string) =>
   video.category.toLowerCase() === category.toLowerCase();
 
-const liveType = (video: ArchiveVideo) =>
-  LIVE_TYPES.find((type) => type.toLowerCase() === video.event.toLowerCase()) ?? OTHER;
+const subTypeOf = (video: ArchiveVideo, types: string[]) =>
+  types.find((type) => type.toLowerCase() === video.event.toLowerCase()) ?? OTHER;
 
 /** videos เรียงใหม่ไปเก่ามาแล้ว งานที่มีคลิปใหม่สุดจึงอยู่บนสุด คลิปที่ไม่มีชื่องานอยู่ท้าย */
 function groupByEvent(videos: ArchiveVideo[]): [event: string, videos: ArchiveVideo[]][] {
@@ -66,9 +68,10 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
   const [page, setPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);
   const inFilter = filter === ALL ? videos : videos.filter((video) => isIn(video, filter));
-  const inLiveType = (type: string) =>
-    type === ALL ? inFilter : inFilter.filter((video) => liveType(video) === type);
-  const shown = filter === LIVE ? inLiveType(subFilter) : inFilter;
+  const subTypes = SUB_FILTERS[filter];
+  const inSubType = (type: string) =>
+    type === ALL || !subTypes ? inFilter : inFilter.filter((video) => subTypeOf(video, subTypes) === type);
+  const shown = inSubType(subFilter);
 
   function choose(next: string) {
     setFilter(next);
@@ -76,7 +79,7 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
     setPage(1);
   }
 
-  function chooseLiveType(next: string, button: HTMLButtonElement) {
+  function chooseSubType(next: string, button: HTMLButtonElement) {
     setSubFilter(next);
     setPage(1);
     button.scrollIntoView({ block: "nearest", inline: "center" });
@@ -117,16 +120,16 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
   return (
     <div className="archive-list" ref={top}>
       <FilterBar options={FILTERS} value={filter} onChange={choose} />
-      {filter === LIVE ? (
-        <div className="sub-filters" role="group" aria-label="หมวดย่อยของ Live">
-          {[ALL, ...LIVE_TYPES].map((type) => (
+      {subTypes ? (
+        <div className="sub-filters" role="group" aria-label={`หมวดย่อยของ ${filter}`}>
+          {[ALL, ...subTypes].map((type) => (
             <button
               key={type}
               type="button"
               aria-pressed={type === subFilter}
-              onClick={(e) => chooseLiveType(type, e.currentTarget)}
+              onClick={(e) => chooseSubType(type, e.currentTarget)}
             >
-              {type} <span>{inLiveType(type).length}</span>
+              {type} <span>{inSubType(type).length}</span>
             </button>
           ))}
         </div>

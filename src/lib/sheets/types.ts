@@ -26,7 +26,7 @@ export type ScheduleEvent = {
 
 export type Social = { platform: string; image: string; link: string; followers: string };
 export type Video = { id: string; url: string; title: string };
-/** คลิปย้อนหลัง event คือชื่องานของ Press Tour หรือหมวดย่อยของ Live, date เป็น YYYY-MM-DD หรือว่าง */
+/** คลิปย้อนหลัง event คือชื่องานของ Press Tour หรือหมวดย่อยของ Live และ Show, date เป็น YYYY-MM-DD หรือว่าง */
 export type ArchiveVideo = Video & { category: string; event: string; date: string };
 /** โพสต์บน X, category บอกว่าต้นทางมาจากช่องทางไหน */
 export type SocialPost = { id: string; url: string; category: string; date: string };
