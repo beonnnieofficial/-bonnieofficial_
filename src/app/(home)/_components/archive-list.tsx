@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FilterBar } from "@/components/ui/filter-bar";
+import { Pager } from "@/components/ui/pager";
 import { VideoLink } from "@/components/ui/video-link";
 import { formatDateKey } from "@/lib/dates";
 import type { ArchiveVideo } from "@/lib/sheets/types";
@@ -9,6 +10,9 @@ import type { ArchiveVideo } from "@/lib/sheets/types";
 /** หมวดเดียวที่แบ่งย่อยเป็นงาน ๆ จากคอลัมน์ event */
 const PRESS_TOUR = "Press Tour";
 const FILTERS = ["All", "Interview", "Live", "Show", PRESS_TOUR];
+
+/** คอมแถวละ 4 คลิป 3 แถว */
+const PAGE_SIZE = 12;
 
 const isIn = (video: ArchiveVideo, category: string) =>
   video.category.toLowerCase() === category.toLowerCase();
@@ -43,9 +47,26 @@ function VideoGrid({ videos, showEvent = false }: { videos: ArchiveVideo[]; show
 
 export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
   const [filter, setFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const top = useRef<HTMLDivElement>(null);
   const shown = filter === "All" ? videos : videos.filter((video) => isIn(video, filter));
 
-  let content = <VideoGrid videos={shown} showEvent />;
+  function choose(next: string) {
+    setFilter(next);
+    setPage(1);
+  }
+
+  function goTo(next: number) {
+    setPage(next);
+    top.current?.scrollIntoView();
+  }
+
+  let content = (
+    <>
+      <VideoGrid videos={shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} showEvent />
+      <Pager page={page} pageCount={Math.ceil(shown.length / PAGE_SIZE)} onChange={goTo} />
+    </>
+  );
   if (shown.length === 0) {
     content = <p className="empty-state">ยังไม่มีวิดีโอในหมวดนี้</p>;
   } else if (filter === PRESS_TOUR) {
@@ -62,9 +83,9 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
   }
 
   return (
-    <>
-      <FilterBar options={FILTERS} value={filter} onChange={setFilter} />
+    <div className="archive-list" ref={top}>
+      <FilterBar options={FILTERS} value={filter} onChange={choose} />
       {content}
-    </>
+    </div>
   );
 }
