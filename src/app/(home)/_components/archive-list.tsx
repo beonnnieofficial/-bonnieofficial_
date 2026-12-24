@@ -6,6 +6,7 @@ import { Pager } from "@/components/ui/pager";
 import { VideoLink } from "@/components/ui/video-link";
 import { formatDateKey } from "@/lib/dates";
 import type { ArchiveVideo } from "@/lib/sheets/types";
+import { VideoSlider } from "./video-slider";
 
 /** หมวดเดียวที่แบ่งย่อยเป็นงาน ๆ จากคอลัมน์ event */
 const PRESS_TOUR = "Press Tour";
@@ -13,6 +14,8 @@ const FILTERS = ["All", "Interview", "Live", "Show", PRESS_TOUR];
 
 /** คอมแถวละ 4 คลิป 3 แถว */
 const PAGE_SIZE = 12;
+/** Press Tour งานที่มีคลิปเกินหนึ่งแถวจะเลื่อนซ้ายขวาแทน */
+const ROW_SIZE = 4;
 
 const isIn = (video: ArchiveVideo, category: string) =>
   video.category.toLowerCase() === category.toLowerCase();
@@ -28,19 +31,23 @@ function groupByEvent(videos: ArchiveVideo[]): [event: string, videos: ArchiveVi
   return others ? [...groups, ["อื่น ๆ / Others", others]] : [...groups];
 }
 
-function VideoGrid({ videos, showEvent = false }: { videos: ArchiveVideo[]; showEvent?: boolean }) {
+function VideoCard({ video, showEvent = false }: { video: ArchiveVideo; showEvent?: boolean }) {
+  return (
+    <div className="archive-card">
+      <VideoLink video={video} className="yt-card" titleClassName="yt-card-title" />
+      <p className="archive-meta">
+        {video.category ? <span className="series-card-role-badge">{video.category}</span> : null}
+        {showEvent && video.event && isIn(video, PRESS_TOUR) ? <span>{video.event}</span> : null}
+        {video.date ? <time dateTime={video.date}>{formatDateKey(video.date)}</time> : null}
+      </p>
+    </div>
+  );
+}
+
+function VideoGrid({ videos, showEvent }: { videos: ArchiveVideo[]; showEvent?: boolean }) {
   return (
     <div className="yt-page-grid archive-grid">
-      {videos.map((video, i) => (
-        <div key={`${video.id}-${i}`}>
-          <VideoLink video={video} className="yt-card" titleClassName="yt-card-title" />
-          <p className="archive-meta">
-            {video.category ? <span className="series-card-role-badge">{video.category}</span> : null}
-            {showEvent && video.event && isIn(video, PRESS_TOUR) ? <span>{video.event}</span> : null}
-            {video.date ? <time dateTime={video.date}>{formatDateKey(video.date)}</time> : null}
-          </p>
-        </div>
-      ))}
+      {videos.map((video, i) => <VideoCard key={`${video.id}-${i}`} video={video} showEvent={showEvent} />)}
     </div>
   );
 }
@@ -75,7 +82,13 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
         {groupByEvent(shown).map(([event, eventVideos]) => (
           <section key={event} className="archive-group">
             <h2>{event}</h2>
-            <VideoGrid videos={eventVideos} />
+            {eventVideos.length > ROW_SIZE ? (
+              <VideoSlider>
+                {eventVideos.map((video, i) => <VideoCard key={`${video.id}-${i}`} video={video} />)}
+              </VideoSlider>
+            ) : (
+              <VideoGrid videos={eventVideos} />
+            )}
           </section>
         ))}
       </>

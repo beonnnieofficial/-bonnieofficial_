@@ -2727,3 +2727,29 @@ html:has(.today-popup[open]) {
     scroll-behavior: auto;
   }
 }
+
+.archive-group .archive-card {
+  min-width: 0;
+}
+
+.archive-group .yt-grid .archive-card {
+  flex: 0 0 calc((100% - 3 * 16px) / 4);
+  scroll-snap-align: start;
+}
+
+.archive-group .yt-slider-nav {
+  top: 34%;
+}
+
+@media (max-width: 900px) {
+  .archive-group .yt-grid .archive-card {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
+/* มือถือไม่มีปุ่มลูกศร ให้เห็นขอบคลิปถัดไปเพื่อบอกว่าเลื่อนได้ */
+@media (max-width: 520px) {
+  .archive-group .yt-grid .archive-card {
+    flex-basis: 44%;
+  }
+}
