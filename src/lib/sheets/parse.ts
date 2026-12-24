@@ -54,15 +54,6 @@ export function parseConfig(csv: string): SiteConfig {
   };
 }
 
-/** แยกรายการที่คั่นด้วย , ในช่องเดียว ตัดช่องว่างและชื่อซ้ำ */
-export function splitList(value: string): string[] {
-  const names = new Map<string, string>();
-  for (const name of value.split(",").map((part) => part.trim())) {
-    if (name && !names.has(name.toLowerCase())) names.set(name.toLowerCase(), name);
-  }
-  return [...names.values()];
-}
-
 export function parseBanners(csv: string): string[] {
   return parseRows(csv, ["image_url"]).map((r) => r.image_url).filter(isImageSource);
 }

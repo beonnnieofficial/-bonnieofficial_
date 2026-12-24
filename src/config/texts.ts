@@ -16,8 +16,6 @@ export const defaultTexts = {
   popup_title: "งานวันนี้ / Today's Schedule",
   series_title: "Bonnie’s Series",
   series_description: "ผลงานการแสดงซีรี่ย์ของบอนนี่ ภัทราภัสร์ ทั้งบทบาทนักแสดงนำและนักแสดงสมทบ",
-  /** หมวดใน SOCIAL ARCHIVE คั่นด้วย , เรียงตามลำดับที่แสดง ไม่ต้องใส่ All */
-  post_categories: "X, Instagram Post, Instagram Story, Broadcast, TikTok, Weibo, Other",
   schedule_notice_th:
     "งดติดตามศิลปินนอกเวลางาน ห้ามดักรอศิลปินบริเวณห้องพักหรือลานจอดรถ และตึกสังกัด",
   schedule_notice_en:
