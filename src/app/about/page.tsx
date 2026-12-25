@@ -16,7 +16,7 @@ const sections = [
 const notes = [
   {
     th: "เว็บนี้จัดทำโดยบ้านเบส ไม่ใช่เว็บไซต์ทางการของศิลปินหรือต้นสังกัด",
-    en: "This site is run by a fan base and is not an official website of the artist or her agency.",
+    en: "This site is run by a fan base and is not an official website of Bonnie or the agency.",
   },
   { th: "ลิขสิทธิ์ภาพและวิดีโอเป็นของเจ้าของผลงาน", en: "Photos and videos belong to their respective owners." },
   {
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <p className="about-text">
             <T
               th="BONNIE OFFICIAL TH คือบ้านเบส (Fan Base) ของบอนนี่ ภัทราภัสร์ โบรัชตะสุวรรณ์ เรารวบรวมตารางงาน ผลงาน รางวัล วิดีโอ และโพสต์ต่าง ๆ ไว้ในที่เดียว เพื่อให้เอนี่sติดตามและสนับสนุนบอนนี่ได้ง่ายขึ้น"
-              en="BONNIE OFFICIAL TH is a fan base for Bonnie Pattraphus Borattasuwan. We bring her schedule, work, awards, videos and posts together in one place, so ANYs can follow and support her more easily."
+              en="BONNIE OFFICIAL TH is a fan base for Bonnie Pattraphus Borattasuwan. We bring Bonnie’s schedule, work, awards, videos and posts together in one place, so ANYs can follow and support Bonnie more easily."
             />
           </p>
         </section>

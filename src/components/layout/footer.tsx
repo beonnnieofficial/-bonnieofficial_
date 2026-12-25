@@ -48,7 +48,7 @@ export function Footer({ content }: { content: FooterContent }) {
         © {bangkokToday().slice(0, 4)} {siteOwner} ·{" "}
         <T
           th="จัดทำโดยบ้านเบส ไม่ใช่เว็บไซต์ทางการของศิลปินหรือต้นสังกัด"
-          en="Run by a fan base. Not an official website of the artist or her agency."
+          en="Run by a fan base. Not an official website of Bonnie or the agency."
         />
       </p>
     </footer>

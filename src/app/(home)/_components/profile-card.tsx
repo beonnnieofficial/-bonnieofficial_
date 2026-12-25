@@ -56,7 +56,7 @@ type Props = { name: string; photo: string; profile: Profile };
 
 export function ProfileCard({ name, photo, profile }: Props) {
   const tabs = [
-    { id: "about", label: "About Her", content: <About info={profile.info} colors={profile.colors} /> },
+    { id: "about", label: "About Bonnie", content: <About info={profile.info} colors={profile.colors} /> },
   ];
   if (profile.food.length > 0) {
     tabs.push({ id: "food", label: "Food", content: <Details groups={profile.food} /> });
