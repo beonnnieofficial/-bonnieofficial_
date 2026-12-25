@@ -56,7 +56,7 @@ export function Schedule({ heading, noticeTh, noticeEn, events, initialToday }: 
   const trailing = (7 - ((leading + daysInMonth) % 7)) % 7;
 
   return (
-    <section className="calendar-section">
+    <section id="schedule" className="calendar-section">
       <div className="calendar-board">
         <div className="calendar-wrap">
           <h2 className="cal-label">{heading}</h2>

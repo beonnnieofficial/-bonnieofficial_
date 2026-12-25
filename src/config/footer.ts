@@ -1,13 +1,39 @@
 import type { FooterContent } from "@/lib/sheets/types";
 
-const placeholder = (labels: string[]) => labels.map((label) => ({ label, href: "#" }));
-
-/** ข้อความตัวอย่างจากเว็บเดิม ใช้จนกว่าจะเพิ่มแท็บ Footer ในชีต (ดู README) */
+/** ใช้เมื่อแท็บ Footer ในชีตว่าง หรือยังไม่มีลิงก์จริงสักอัน */
 export const fallbackFooter: FooterContent = {
-  socials: placeholder(["X", "Instagram", "YouTube", "LinkedIn"]),
+  socials: [
+    { label: "X", href: "https://x.com/bonnieofficial_" },
+    { label: "Instagram", href: "https://instagram.com/bonnieofficialth" },
+    { label: "TikTok", href: "https://tiktok.com/@bonnieofficialth_" },
+    { label: "YouTube", href: "https://youtube.com/@BonnieOfficialTH" },
+    { label: "LINE", href: "https://line.me/ti/g2/R-DMlUTDMJ438LTUnCQfKPWhI4jDJ-QEul5AlQ" },
+  ],
   columns: [
-    { title: "Use Cases", links: placeholder(["UI design", "UX design", "Wireframing", "Diagramming", "Brainstorming", "Online whiteboard", "Team collaboration"]) },
-    { title: "Explore", links: placeholder(["Design", "Prototyping", "Development features", "Design systems", "Collaboration features", "Design process", "FigJam"]) },
-    { title: "Resources", links: placeholder(["Blog", "Best practices", "Colors", "Color wheel", "Support", "Developers", "Resource library"]) },
+    {
+      title: "สำรวจ / Explore",
+      links: [
+        { label: "Profile", href: "/" },
+        { label: "Series", href: "/series" },
+        { label: "Awards", href: "/awards" },
+        { label: "VDO Archive", href: "/archive" },
+        { label: "Social Archive", href: "/social" },
+      ],
+    },
+    {
+      title: "แฟนคลับ / For Fans",
+      links: [
+        { label: "ตารางงาน / Schedule", href: "/#schedule" },
+        { label: "Food Support", href: "/food" },
+        { label: "Income-Expense", href: "https://income-expenses-mocha.vercel.app/" },
+      ],
+    },
+    {
+      title: "เกี่ยวกับ / About",
+      links: [
+        { label: "เกี่ยวกับเรา / About Us", href: "/about" },
+        { label: "ติดต่อเรา / Contact Us", href: "/contact" },
+      ],
+    },
   ],
 };

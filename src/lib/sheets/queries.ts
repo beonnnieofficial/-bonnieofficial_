@@ -11,7 +11,7 @@ import {
   parseArchive, parseAwards, parseBanners, parseConfig, parseContacts, parseFood, parseFooter,
   parseGallery, parseMenu, parsePosts, parseProfile, parseSchedule, parseSeries, parseSocials, parseVideos,
 } from "./parse";
-import type { FoodGroup, OptionalTab } from "./types";
+import type { FoodGroup, FooterContent, OptionalTab } from "./types";
 
 /** เลข gid ของแต่ละแท็บ ดูได้จากท้าย URL ตอนเปิดแท็บนั้นใน Google Sheets */
 const GID = {
@@ -86,5 +86,8 @@ export const getSeries = () => optionalTab("series", parseSeries, noRows, fallba
 export const getGallery = () => optionalTab("gallery", parseGallery, noRows, []);
 export const getMenu = () => optionalTab("menu", parseMenu, noRows, fallbackMenu);
 export const getProfile = () => optionalTab("profile", parseProfile, (p) => noRows(p.info), fallbackProfile);
-export const getFooter = () =>
-  optionalTab("footer", parseFooter, (f) => noRows(f.socials) && noRows(f.columns), fallbackFooter);
+/** ลิงก์ที่เป็น "#" ทั้งหมดคือข้อความตัวอย่าง ให้ใช้ค่าสำรองแทน */
+const hasNoRealLink = ({ socials, columns }: FooterContent) =>
+  [...socials, ...columns.flatMap((column) => column.links)].every((link) => link.href === "#");
+
+export const getFooter = () => optionalTab("footer", parseFooter, hasNoRealLink, fallbackFooter);
