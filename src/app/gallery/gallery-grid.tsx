@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import { RemoteImage } from "@/components/ui/remote-image";
+import { useT } from "@/lib/lang";
 import type { GalleryImage } from "@/lib/sheets/types";
 
 export function GalleryGrid({ images }: { images: GalleryImage[] }) {
+  const t = useT();
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? null : images[index];
@@ -24,7 +26,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
             key={`${image.image}-${i}`}
             type="button"
             className="gallery-item"
-            aria-label={`ดูรูปขยาย ${image.caption || i + 1}`}
+            aria-label={`${t("ดูรูปขยาย", "Enlarge photo")} ${image.caption || i + 1}`}
             onClick={() => open(i)}
           >
             <RemoteImage src={image.image} alt={image.caption} width={400} />
@@ -35,7 +37,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
       <dialog
         ref={dialog}
         className="gallery-dialog"
-        aria-label="รูปขยาย"
+        aria-label={t("รูปขยาย", "Enlarged photo")}
         onClose={() => setIndex(null)}
         onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
         onKeyDown={(e) => {
@@ -49,11 +51,11 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
             <figcaption>{[current.caption, current.date].filter(Boolean).join(" · ")}</figcaption>
           </figure>
         ) : null}
-        <button type="button" className="gallery-close" aria-label="ปิด" onClick={() => dialog.current?.close()}>&#x2715;</button>
+        <button type="button" className="gallery-close" aria-label={t("ปิด", "Close")} onClick={() => dialog.current?.close()}>&#x2715;</button>
         {images.length > 1 ? (
           <>
-            <button type="button" className="yt-slider-nav gallery-prev" aria-label="รูปก่อนหน้า" onClick={() => move(-1)}>&#8249;</button>
-            <button type="button" className="yt-slider-nav gallery-next" aria-label="รูปถัดไป" onClick={() => move(1)}>&#8250;</button>
+            <button type="button" className="yt-slider-nav gallery-prev" aria-label={t("รูปก่อนหน้า", "Previous photo")} onClick={() => move(-1)}>&#8249;</button>
+            <button type="button" className="yt-slider-nav gallery-next" aria-label={t("รูปถัดไป", "Next photo")} onClick={() => move(1)}>&#8250;</button>
           </>
         ) : null}
       </dialog>

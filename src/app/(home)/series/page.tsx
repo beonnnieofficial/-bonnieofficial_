@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorksIcon } from "@/components/icons";
+import { T } from "@/components/ui/t";
 import { getConfig, getSeries } from "@/lib/sheets/queries";
 import { SeriesList } from "../_components/series-list";
 
@@ -29,7 +30,7 @@ export default async function SeriesPage() {
       <div className="series-header">
         <div className="series-title-area">
           <h1 className="series-main-title">{texts.series_title}</h1>
-          <p className="series-subtitle">{texts.series_description}</p>
+          <p className="series-subtitle"><T th={texts.series_description} en={texts.series_description_en} /></p>
         </div>
         <div className="series-stats-board">
           {stats.map((stat) => (

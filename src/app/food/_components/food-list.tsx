@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import { FilterBar } from "@/components/ui/filter-bar";
+import { T } from "@/components/ui/t";
 import { formatDateKey } from "@/lib/dates";
 import type { FoodGroup, FoodItem } from "@/lib/sheets/types";
+
+/** คำที่ใช้ในช่อง STATUS ของชีต */
+const DELIVERED = "ส่งแล้ว";
 
 type Props = { groups: FoodGroup[]; today: string; formUrl: string };
 
@@ -11,6 +15,7 @@ const slot = (item: FoodItem) => `${item.date} ${item.time}`;
 
 export function FoodList({ groups, today, formUrl }: Props) {
   const [label, setLabel] = useState(groups[0].label);
+  const labelsEn = new Map(groups.map((group) => [group.label, group.labelEn]));
   const items = groups.find((group) => group.label === label)?.items;
 
   const isPast = (item: FoodItem) => item.status !== "" || (item.date !== "" && item.date < today);
@@ -23,34 +28,44 @@ export function FoodList({ groups, today, formUrl }: Props) {
   return (
     <>
       <div className="food-toolbar">
-        <FilterBar options={groups.map((group) => group.label)} value={label} onChange={setLabel} />
+        <FilterBar
+          options={groups.map((group) => group.label)}
+          value={label}
+          onChange={setLabel}
+          renderOption={(option) => <T th={option} en={labelsEn.get(option)} />}
+        />
         {formUrl ? (
           <a className="food-form-link" href={formUrl} target="_blank" rel="noopener noreferrer">
-            ส่ง Food Support
+            <T th="ส่ง Food Support" en="Send Food Support" />
           </a>
         ) : null}
       </div>
       {upcoming && past ? (
         <>
-          <FoodSection title="กำลังจะถึง" items={upcoming} emptyText="ยังไม่มีรายการที่กำลังจะถึง" pendingLabel="รอส่ง" />
-          {past.length > 0 ? <FoodSection title="ที่ผ่านมาแล้ว" items={past} isPast /> : null}
+          <FoodSection
+            title={<T th="กำลังจะถึง" en="Upcoming" />}
+            items={upcoming}
+            emptyText={<T th="ยังไม่มีรายการที่กำลังจะถึง" en="Nothing upcoming yet" />}
+          />
+          {past.length > 0 ? <FoodSection title={<T th="ที่ผ่านมาแล้ว" en="Past" />} items={past} isPast /> : null}
         </>
       ) : (
-        <p className="food-empty">ตอนนี้โหลดรายการไม่ได้ กรุณาลองใหม่อีกครั้งภายหลัง</p>
+        <p className="food-empty">
+          <T th="ตอนนี้โหลดรายการไม่ได้ กรุณาลองใหม่อีกครั้งภายหลัง" en="Couldn’t load the list. Please try again later." />
+        </p>
       )}
     </>
   );
 }
 
 type SectionProps = {
-  title: string;
+  title: React.ReactNode;
   items: FoodItem[];
-  emptyText?: string;
-  pendingLabel?: string;
+  emptyText?: React.ReactNode;
   isPast?: boolean;
 };
 
-function FoodSection({ title, items, emptyText, pendingLabel, isPast }: SectionProps) {
+function FoodSection({ title, items, emptyText, isPast }: SectionProps) {
   return (
     <section className={isPast ? "food-group is-past" : "food-group"}>
       <h2>
@@ -59,19 +74,21 @@ function FoodSection({ title, items, emptyText, pendingLabel, isPast }: SectionP
       {items.length === 0 ? <p className="food-empty">{emptyText}</p> : null}
       <ul>
         {items.map((item, i) => {
-          const status = item.status || pendingLabel;
+          let status: React.ReactNode = item.status;
+          if (item.status === DELIVERED) status = <T th={DELIVERED} en="Delivered" />;
+          else if (!item.status && !isPast) status = <T th="รอส่ง" en="Pending" />;
           return (
             <li key={i} className="food-row">
               <div className="food-when">
-                {item.date ? <b>{formatDateKey(item.date)}</b> : <b className="is-unknown">ยังไม่ระบุวัน</b>}
-                {item.time ? <span>{item.time} น.</span> : null}
+                {item.date ? <b>{formatDateKey(item.date)}</b> : <b className="is-unknown"><T th="ยังไม่ระบุวัน" en="Date TBA" /></b>}
+                {item.time ? <span>{item.time}<T th=" น." en="" /></span> : null}
               </div>
               <div className="food-info">
                 <b>{item.name}</b> <span>{item.account}</span>
-                <p>{item.event || "ยังไม่ระบุงาน"}</p>
+                <p>{item.event || <T th="ยังไม่ระบุงาน" en="Event TBA" />}</p>
               </div>
               <div className="food-amount">
-                <span>จำนวน</span> {item.amount || "-"}
+                <span><T th="จำนวน" en="Amount" /></span> {item.amount || "-"}
               </div>
               {status ? <span className={item.status ? "food-status is-done" : "food-status"}>{status}</span> : null}
             </li>

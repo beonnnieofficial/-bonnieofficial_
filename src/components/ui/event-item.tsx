@@ -1,6 +1,8 @@
 import { EventIcon } from "@/components/icons";
+import { useT } from "@/lib/lang";
 import { safeUrl } from "@/lib/media";
 import type { ScheduleEvent } from "@/lib/sheets/types";
+import { T } from "./t";
 
 function Row({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -23,6 +25,7 @@ type Props = {
 };
 
 export function EventItem({ event, heading, hideEmpty = false }: Props) {
+  const t = useT();
   const show = (value: string) => value !== "" || !hideEmpty;
 
   return (
@@ -43,9 +46,9 @@ export function EventItem({ event, heading, hideEmpty = false }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               className="event-map"
-              aria-label={`แผนที่ ${event.location}`}
+              aria-label={`${t("แผนที่", "Map")} ${event.location}`}
             >
-              {icon("fa-solid fa-map-location-dot")} แผนที่ / Map
+              {icon("fa-solid fa-map-location-dot")} <T th="แผนที่" en="Map" />
             </a>
           ) : null}
         </Row>

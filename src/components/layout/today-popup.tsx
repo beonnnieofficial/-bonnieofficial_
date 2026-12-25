@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { EventItem } from "@/components/ui/event-item";
+import { Bilingual, T } from "@/components/ui/t";
 import { bangkokToday, formatDateKey } from "@/lib/dates";
+import { useT } from "@/lib/lang";
 import type { ScheduleEvent } from "@/lib/sheets/types";
 
 /** เก็บวันที่ที่กด "วันนี้ไม่ต้องแสดงอีก" วันถัดไปค่าจะไม่ตรงและป๊อปอัปขึ้นใหม่เอง */
@@ -35,6 +37,7 @@ type Props = {
 };
 
 export function TodayPopup({ title, noticeTh, noticeEn, events }: Props) {
+  const t = useT();
   const dialog = useRef<HTMLDialogElement>(null);
   const today = useSyncExternalStore(subscribeToNothing, bangkokToday, () => "");
   const todayEvents = events.filter((event) => event.date === today);
@@ -58,9 +61,9 @@ export function TodayPopup({ title, noticeTh, noticeEn, events }: Props) {
     >
       <div className="today-popup-card">
         <header className="today-popup-head">
-          <h2 id="today-popup-title">{title}</h2>
+          <h2 id="today-popup-title"><Bilingual text={title} /></h2>
           <p>{formatDateKey(today)}</p>
-          <button type="button" className="today-popup-x" aria-label="ปิด" onClick={close}>&#x2715;</button>
+          <button type="button" className="today-popup-x" aria-label={t("ปิด", "Close")} onClick={close}>&#x2715;</button>
         </header>
         <div className="today-popup-body">
           {todayEvents.map((event, i) => (
@@ -80,9 +83,9 @@ export function TodayPopup({ title, noticeTh, noticeEn, events }: Props) {
               close();
             }}
           >
-            วันนี้ไม่ต้องแสดงอีก
+            <T th="วันนี้ไม่ต้องแสดงอีก" en="Don’t show again today" />
           </button>
-          <button type="button" className="today-popup-close" onClick={close}>ปิด</button>
+          <button type="button" className="today-popup-close" onClick={close}><T th="ปิด" en="Close" /></button>
         </footer>
       </div>
     </dialog>

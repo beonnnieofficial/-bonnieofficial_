@@ -54,6 +54,7 @@ npm run dev
 | Footer | `section, label, link` | ท้ายเว็บ |
 
 - Config: key ของข้อความทั้งหมดอยู่ใน `src/config/texts.ts` รูปโปรไฟล์ใช้ key `profile_img_1`
+- ภาษา: ปุ่ม TH | EN มุมขวาบน แปลเฉพาะปุ่มและข้อความของเว็บ ข้อมูลในชีตแสดงตามเดิม ยกเว้นช่องที่เขียนแบบ `ไทย / English` (เช่น `popup_title`) และแท็บ Profile ที่จะแสดงทีละภาษา ในโค้ดใช้ `<T th="" en="" />` คำบรรยายหน้า Series ภาษาอังกฤษแก้ได้ที่ `series_description_en` ในแท็บ Config
 - Config: `popup_enabled` ใส่ `no` เพื่อปิดป๊อปอัปงานวันนี้ เว้นว่างหรือไม่มีแถวนี้คือเปิด หัวข้อป๊อปอัปแก้ที่ `popup_title`
 - Posts: ลิงก์โพสต์ X, `category` ใช้ `X`, `Instagram Post`, `Instagram Story`, `IG Broadcast`, `TikTok`, `Weibo` หรือ `Other` ช่อง `date` เว้นว่างได้ เว็บจะใช้วันที่โพสต์ลง X เปิดมาเห็นเฉพาะโพสต์ของวันล่าสุดในแต่ละหมวด ที่เหลือกดแสดงเพิ่มเติม
 - Archive: `category` ใช้ `Interview`, `Live`, `Show` หรือ `Press Tour` ช่อง `event` ของ Press Tour ใส่ชื่องาน (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) ของ Live ใส่หมวดย่อย `GMMTV Live House`, `GMMTV Live`, `GMMTV Official` หรือ `Other` ของ Show ใส่ `Conversations`, `Song`, `Kazz` หรือ `Other` (เว้นว่าง = Other) เรียงจาก `date` ใหม่ไปเก่าให้เอง แสดงหน้าละ 12 คลิป ยกเว้น Press Tour ที่แสดงครบทุกงาน (งานที่มีเกิน 4 คลิปเลื่อนซ้ายขวา)

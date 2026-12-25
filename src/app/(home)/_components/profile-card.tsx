@@ -1,4 +1,5 @@
 import { RemoteImage } from "@/components/ui/remote-image";
+import { Bilingual } from "@/components/ui/t";
 import type { Profile, ProfileGroup } from "@/lib/sheets/types";
 import { ProfileInfoTabs } from "./profile-info-tabs";
 
@@ -10,7 +11,7 @@ function About({ info, colors }: Pick<Profile, "info" | "colors">) {
   return (
     <div className="profile-list-block profile-about-block">
       {columns.map((column) => (
-        <div key={column.lang} lang={column.lang} className="about-column">
+        <div key={column.lang} lang={column.lang} className={`about-column only-${column.lang}`}>
           {column.rows.filter(([label]) => label).map(([label, value]) => (
             <p key={label}><span>{label}</span><strong>{value}</strong></p>
           ))}
@@ -23,8 +24,8 @@ function About({ info, colors }: Pick<Profile, "info" | "colors">) {
                     <div className="swatch-inner">
                       <div className="swatch-color-box" />
                       <div className="swatch-info">
-                        <span className="swatch-title-th">{color.th}</span>
-                        <span className="swatch-title-en">{color.en}</span>
+                        <span className="swatch-title-th only-th">{color.th}</span>
+                        <span className="swatch-title-en only-en">{color.en}</span>
                       </div>
                     </div>
                   </div>
@@ -43,8 +44,8 @@ function Details({ groups }: { groups: ProfileGroup[] }) {
     <div className="profile-list-block profile-detail-block">
       {groups.map((group) => (
         <div key={group.heading} className="detail-column">
-          <h3>{group.heading}</h3>
-          {group.items.map((item) => <p key={item}>{item}</p>)}
+          <h3><Bilingual text={group.heading} /></h3>
+          {group.items.map((item) => <p key={item}><Bilingual text={item} /></p>)}
         </div>
       ))}
     </div>

@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { T } from "@/components/ui/t";
 import { XPost } from "@/components/ui/x-post";
 import { formatDateKey } from "@/lib/dates";
+import { useT } from "@/lib/lang";
 import type { SocialPost } from "@/lib/sheets/types";
 
 const CATEGORIES = [
@@ -24,6 +26,7 @@ function groupByDate(posts: SocialPost[]): [date: string, posts: SocialPost[]][]
 }
 
 export function PostList({ posts }: { posts: SocialPost[] }) {
+  const t = useT();
   const [category, setCategory] = useState("All");
   const [shownDays, setShownDays] = useState(1);
   const top = useRef<HTMLDivElement>(null);
@@ -46,8 +49,8 @@ export function PostList({ posts }: { posts: SocialPost[] }) {
 
   return (
     <div className="post-layout" ref={top}>
-      <div className="post-filters" role="group" aria-label="หมวด">
-        <p className="post-filters-title">หมวด</p>
+      <div className="post-filters" role="group" aria-label={t("หมวด", "Categories")}>
+        <p className="post-filters-title"><T th="หมวด" en="Categories" /></p>
         {CATEGORIES.map((option) => (
           <button
             key={option}
@@ -63,17 +66,17 @@ export function PostList({ posts }: { posts: SocialPost[] }) {
       </div>
 
       <div className="post-feed">
-        {days.length === 0 ? <p className="empty-state">ยังไม่มีโพสต์ในหมวดนี้</p> : null}
+        {days.length === 0 ? <p className="empty-state"><T th="ยังไม่มีโพสต์ในหมวดนี้" en="No posts in this category yet" /></p> : null}
         {days.slice(0, shownDays).map(([date, dayPosts]) => (
           <section key={date} className="post-day">
-            <h2>{date ? <time dateTime={date}>{formatDateKey(date)}</time> : "ไม่ระบุวันที่"}</h2>
+            <h2>{date ? <time dateTime={date}>{formatDateKey(date)}</time> : <T th="ไม่ระบุวันที่" en="Date unknown" />}</h2>
             {dayPosts.map((post) => (
               <article key={`${post.id}-${post.category}`}>
                 <XPost id={post.id} />
                 <p className="archive-meta">
                   {post.category ? <span className="series-card-role-badge">{post.category}</span> : null}
                   <a className="post-link" href={post.url} target="_blank" rel="noopener noreferrer">
-                    ดูบน X ↗
+                    <T th="ดูบน X" en="View on X" /> ↗
                   </a>
                 </p>
               </article>
@@ -86,7 +89,7 @@ export function PostList({ posts }: { posts: SocialPost[] }) {
               <XPost key={next.id} id={next.id} />
             </div>
             <button type="button" onClick={showMore}>
-              <span>แสดงเพิ่มเติม</span>
+              <span><T th="แสดงเพิ่มเติม" en="Show more" /></span>
             </button>
           </div>
         ) : null}

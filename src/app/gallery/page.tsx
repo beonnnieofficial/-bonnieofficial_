@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/ui/t";
 import { getConfig, getGallery } from "@/lib/sheets/queries";
 import { GalleryGrid } from "./gallery-grid";
 
@@ -9,7 +10,7 @@ export default async function GalleryPage() {
   return (
     <>
       <h1 className="gallery-label">{texts.heading_gallery}</h1>
-      {images.length > 0 ? <GalleryGrid images={images} /> : <p className="empty-state">ยังไม่มีรูปในแกลเลอรี</p>}
+      {images.length > 0 ? <GalleryGrid images={images} /> : <p className="empty-state"><T th="ยังไม่มีรูปในแกลเลอรี" en="No photos in the gallery yet" /></p>}
     </>
   );
 }

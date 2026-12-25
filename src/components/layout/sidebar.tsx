@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { homeTabs } from "@/config/navigation";
+import { useT } from "@/lib/lang";
 import { isExternal } from "@/lib/media";
 import type { MenuItem } from "@/lib/sheets/types";
 import { NavIcon } from "./nav-icon";
 
 export function Sidebar({ items }: { items: MenuItem[] }) {
+  const t = useT();
   const pathname = usePathname();
 
   return (
-    <nav className="sidebar" aria-label="เมนูหลัก">
+    <nav className="sidebar" aria-label={t("เมนูหลัก", "Main menu")}>
       {items.map((item) => {
         const content = (
           <>

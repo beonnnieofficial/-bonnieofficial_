@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { FilterBar } from "@/components/ui/filter-bar";
 import { RemoteImage } from "@/components/ui/remote-image";
+import { Bilingual } from "@/components/ui/t";
 import type { Series } from "@/lib/sheets/types";
 
 const FILTERS = ["All", "Main Role", "Support Role"];
@@ -53,7 +54,7 @@ export function SeriesList({ series }: { series: Series[] }) {
           </article>
         ))}
       </div>
-      <div className={toast ? "toast is-visible" : "toast"} role="status">{toast}</div>
+      <div className={toast ? "toast is-visible" : "toast"} role="status"><Bilingual text={toast} /></div>
     </>
   );
 }

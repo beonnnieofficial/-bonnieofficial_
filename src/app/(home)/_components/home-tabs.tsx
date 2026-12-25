@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { homeTabs } from "@/config/navigation";
+import { useT } from "@/lib/lang";
 
 export function HomeTabs() {
+  const t = useT();
   const pathname = usePathname();
   const row = useRef<HTMLElement>(null);
 
@@ -18,7 +20,7 @@ export function HomeTabs() {
   }, [pathname]);
 
   return (
-    <nav className="tabs-row" aria-label="ข้อมูลบอนนี่" ref={row}>
+    <nav className="tabs-row" aria-label={t("ข้อมูลบอนนี่", "About Bonnie")} ref={row}>
       {homeTabs.map(({ label, href }) => (
         <Link
           key={href}

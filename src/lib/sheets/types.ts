@@ -41,7 +41,7 @@ export type FoodItem = {
   status: string;
 };
 /** items เป็น null เมื่ออ่านแท็บนั้นไม่ได้ */
-export type FoodGroup = { label: string; items: FoodItem[] | null };
+export type FoodGroup = { label: string; labelEn: string; items: FoodItem[] | null };
 export type Contact = { platform: string; handle: string; url: string; icon: string };
 export type Award = { award: string; date: string; event: string };
 export type GalleryImage = { image: string; caption: string; date: string };

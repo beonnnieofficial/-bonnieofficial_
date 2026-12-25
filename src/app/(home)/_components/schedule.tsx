@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { MONTHS, dateKey, formatDateKey, localToday } from "@/lib/dates";
+import { useT } from "@/lib/lang";
 import type { ScheduleEvent } from "@/lib/sheets/types";
 import { ScheduleDetail } from "./schedule-detail";
 
@@ -42,6 +43,7 @@ export function Schedule({ heading, noticeTh, noticeEn, events, initialToday }: 
   const lastYear = Math.max(todayYear + 1, ...eventYears);
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
 
+  const t = useT();
   const atStart = year === firstYear && month === 0;
   const atEnd = year === lastYear && month === 11;
   const moveMonth = (step: -1 | 1) => {
@@ -60,14 +62,14 @@ export function Schedule({ heading, noticeTh, noticeEn, events, initialToday }: 
           <h2 className="cal-label">{heading}</h2>
           <div className="calendar">
             <div className="cal-header">
-              <button type="button" className="cal-nav" aria-label="เดือนก่อนหน้า" disabled={atStart} onClick={() => moveMonth(-1)}>&#8249;</button>
-              <select aria-label="เดือน" value={month} onChange={(e) => setViewed({ year, month: Number(e.target.value) })}>
+              <button type="button" className="cal-nav" aria-label={t("เดือนก่อนหน้า", "Previous month")} disabled={atStart} onClick={() => moveMonth(-1)}>&#8249;</button>
+              <select aria-label={t("เดือน", "Month")} value={month} onChange={(e) => setViewed({ year, month: Number(e.target.value) })}>
                 {MONTHS.map((name, i) => <option key={name} value={i}>{name}</option>)}
               </select>
-              <select aria-label="ปี" value={year} onChange={(e) => setViewed({ year: Number(e.target.value), month })}>
+              <select aria-label={t("ปี", "Year")} value={year} onChange={(e) => setViewed({ year: Number(e.target.value), month })}>
                 {years.map((y) => <option key={y} value={y}>{y}</option>)}
               </select>
-              <button type="button" className="cal-nav" aria-label="เดือนถัดไป" disabled={atEnd} onClick={() => moveMonth(1)}>&#8250;</button>
+              <button type="button" className="cal-nav" aria-label={t("เดือนถัดไป", "Next month")} disabled={atEnd} onClick={() => moveMonth(1)}>&#8250;</button>
             </div>
             <div className="cal-grid">
               {WEEKDAYS.map((name) => <div key={name} className="day-label">{name}</div>)}
@@ -85,7 +87,7 @@ export function Schedule({ heading, noticeTh, noticeEn, events, initialToday }: 
                     key={key}
                     type="button"
                     className={classes.join(" ")}
-                    aria-label={`${formatDateKey(key)}${count > 0 ? ` มี ${count} งาน` : ""}`}
+                    aria-label={`${formatDateKey(key)}${count > 0 ? t(` มี ${count} งาน`, `, events: ${count}`) : ""}`}
                     aria-pressed={key === selected}
                     onClick={() => setPicked(key)}
                   >

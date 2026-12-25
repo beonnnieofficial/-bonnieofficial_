@@ -1,6 +1,12 @@
-type Props = { options: string[]; value: string; onChange: (value: string) => void };
+type Props = {
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+  /** ข้อความบนปุ่ม ถ้าไม่ใส่จะใช้ชื่อตัวเลือก */
+  renderOption?: (option: string) => React.ReactNode;
+};
 
-export function FilterBar({ options, value, onChange }: Props) {
+export function FilterBar({ options, value, onChange, renderOption }: Props) {
   return (
     <div className="series-filter-bar">
       {options.map((option) => (
@@ -11,7 +17,7 @@ export function FilterBar({ options, value, onChange }: Props) {
           aria-pressed={option === value}
           onClick={() => onChange(option)}
         >
-          {option}
+          {renderOption ? renderOption(option) : option}
         </button>
       ))}
     </div>

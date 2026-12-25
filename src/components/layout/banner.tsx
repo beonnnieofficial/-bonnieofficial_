@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/lib/lang";
 import { imageUrl } from "@/lib/media";
 
 const INTERVAL_MS = 3000;
 const SWIPE_PX = 40;
 
 export function Banner({ images }: { images: string[] }) {
+  const t = useT();
   const [index, setIndex] = useState(0);
   const startX = useRef<number | null>(null);
   const count = images.length;
@@ -55,7 +57,7 @@ export function Banner({ images }: { images: string[] }) {
               key={src}
               type="button"
               className={i === index ? "dot active" : "dot"}
-              aria-label={`แบนเนอร์ที่ ${i + 1}`}
+              aria-label={`${t("แบนเนอร์ที่", "Banner")} ${i + 1}`}
               aria-current={i === index}
               onClick={() => setIndex(i)}
             />

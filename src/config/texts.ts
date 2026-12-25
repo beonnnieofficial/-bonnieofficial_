@@ -19,6 +19,7 @@ export const defaultTexts = {
   popup_title: "งานวันนี้ / Today's Schedule",
   series_title: "Bonnie’s Series",
   series_description: "ผลงานการแสดงซีรี่ย์ของบอนนี่ ภัทราภัสร์ ทั้งบทบาทนักแสดงนำและนักแสดงสมทบ",
+  series_description_en: "Bonnie Pattraphus's series, in both main and support roles.",
   schedule_notice_th:
     "งดติดตามศิลปินนอกเวลางาน ห้ามดักรอศิลปินบริเวณห้องพักหรือลานจอดรถ และตึกสังกัด",
   schedule_notice_en:

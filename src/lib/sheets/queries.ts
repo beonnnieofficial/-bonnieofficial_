@@ -47,12 +47,12 @@ export const getAwards = async () => parseAwards(await fetchTab(GID.awards));
 /** ถ้าอ่านแท็บไหนไม่ได้ อีกสามแท็บยังแสดงตามปกติ */
 export const getFoodSupport = () =>
   Promise.all(
-    foodTabs.map(async ({ label, gid }): Promise<FoodGroup> => {
+    foodTabs.map(async ({ label, labelEn, gid }): Promise<FoodGroup> => {
       try {
-        return { label, items: parseFood(await fetchSharedTab(FOOD_SHEET_ID, gid)) };
+        return { label, labelEn, items: parseFood(await fetchSharedTab(FOOD_SHEET_ID, gid)) };
       } catch (error) {
         console.error(`[sheets] อ่านแท็บ Food Support ${label} ไม่ได้`, error);
-        return { label, items: null };
+        return { label, labelEn, items: null };
       }
     }),
   );

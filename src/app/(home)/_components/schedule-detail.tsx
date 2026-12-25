@@ -1,4 +1,5 @@
 import { EventItem } from "@/components/ui/event-item";
+import { T } from "@/components/ui/t";
 import { formatDateKey } from "@/lib/dates";
 import type { ScheduleEvent } from "@/lib/sheets/types";
 
@@ -13,8 +14,7 @@ export function ScheduleDetail({ date, events, noticeTh, noticeEn }: Props) {
         {events.length === 0 ? (
           <div className="event-empty">
             <div className="event-item-date">{heading}</div>
-            ไม่มีงานในวันนี้<br />
-            <span>No events scheduled for this day.</span>
+            <T th="ไม่มีงานในวันนี้" en="No events scheduled for this day." />
           </div>
         ) : null}
         {events.map((event, i) => (

@@ -4,6 +4,7 @@ import "./globals.css";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { Banner } from "@/components/layout/banner";
 import { Footer } from "@/components/layout/footer";
+import { LangSwitch } from "@/components/layout/lang-switch";
 import { Sidebar } from "@/components/layout/sidebar";
 import { TodayPopup } from "@/components/layout/today-popup";
 import { GALLERY_PATH } from "@/config/navigation";
@@ -14,6 +15,9 @@ import { getBanners, getConfig, getFooter, getGallery, getMenu, getPopupEvents }
 
 /** ทุกหน้าดึงข้อมูลจากชีตใหม่ทุก 5 นาที */
 export const revalidate = 300;
+
+/** รันก่อนวาดหน้า คนที่เลือกอังกฤษไว้จึงไม่เห็นภาษาไทยแวบขึ้นมาก่อน (ดู lib/lang.ts) */
+const LANG_SCRIPT = `try{if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}`;
 
 export const viewport: Viewport = { themeColor: "#c084fc" };
 
@@ -37,11 +41,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const nav = gallery.length > 0 ? menu : menu.filter((item) => item.href !== GALLERY_PATH);
 
   return (
-    <html lang="th" className={lineSeed.variable}>
+    <html lang="th" className={lineSeed.variable} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
         <Banner images={banners} />
         <header className="navbar">
           <span className="nav-logo">{config.texts.site_name}</span>
+          <LangSwitch />
         </header>
         <div className="main">
           <Sidebar items={nav} />

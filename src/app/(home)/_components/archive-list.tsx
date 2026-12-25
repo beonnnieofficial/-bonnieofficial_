@@ -3,8 +3,10 @@
 import { useRef, useState } from "react";
 import { FilterBar } from "@/components/ui/filter-bar";
 import { Pager } from "@/components/ui/pager";
+import { Bilingual, T } from "@/components/ui/t";
 import { VideoLink } from "@/components/ui/video-link";
 import { formatDateKey } from "@/lib/dates";
+import { useT } from "@/lib/lang";
 import type { ArchiveVideo } from "@/lib/sheets/types";
 import { VideoSlider } from "./video-slider";
 
@@ -30,6 +32,8 @@ const isIn = (video: ArchiveVideo, category: string) =>
 const subTypeOf = (video: ArchiveVideo, types: string[]) =>
   types.find((type) => type.toLowerCase() === video.event.toLowerCase()) ?? OTHER;
 
+const OTHERS = "อื่น ๆ / Others";
+
 /** videos เรียงใหม่ไปเก่ามาแล้ว งานที่มีคลิปใหม่สุดจึงอยู่บนสุด คลิปที่ไม่มีชื่องานอยู่ท้าย */
 function groupByEvent(videos: ArchiveVideo[]): [event: string, videos: ArchiveVideo[]][] {
   const groups = new Map<string, ArchiveVideo[]>();
@@ -38,7 +42,7 @@ function groupByEvent(videos: ArchiveVideo[]): [event: string, videos: ArchiveVi
   }
   const others = groups.get("");
   groups.delete("");
-  return others ? [...groups, ["อื่น ๆ / Others", others]] : [...groups];
+  return others ? [...groups, [OTHERS, others]] : [...groups];
 }
 
 function VideoCard({ video, showEvent = false }: { video: ArchiveVideo; showEvent?: boolean }) {
@@ -63,6 +67,7 @@ function VideoGrid({ videos, showEvent }: { videos: ArchiveVideo[]; showEvent?: 
 }
 
 export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
+  const t = useT();
   const [filter, setFilter] = useState(ALL);
   const [subFilter, setSubFilter] = useState(ALL);
   const [page, setPage] = useState(1);
@@ -97,13 +102,13 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
     </>
   );
   if (shown.length === 0) {
-    content = <p className="empty-state">ยังไม่มีวิดีโอในหมวดนี้</p>;
+    content = <p className="empty-state"><T th="ยังไม่มีวิดีโอในหมวดนี้" en="No videos in this category yet" /></p>;
   } else if (filter === PRESS_TOUR) {
     content = (
       <>
         {groupByEvent(shown).map(([event, eventVideos]) => (
           <section key={event} className="archive-group">
-            <h2>{event}</h2>
+            <h2>{event === OTHERS ? <Bilingual text={event} /> : event}</h2>
             {eventVideos.length > ROW_SIZE ? (
               <VideoSlider>
                 {eventVideos.map((video, i) => <VideoCard key={`${video.id}-${i}`} video={video} />)}
@@ -121,7 +126,7 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
     <div className="archive-list" ref={top}>
       <FilterBar options={FILTERS} value={filter} onChange={choose} />
       {subTypes ? (
-        <div className="sub-filters" role="group" aria-label={`หมวดย่อยของ ${filter}`}>
+        <div className="sub-filters" role="group" aria-label={t(`หมวดย่อยของ ${filter}`, `${filter} subcategories`)}>
           {[ALL, ...subTypes].map((type) => (
             <button
               key={type}

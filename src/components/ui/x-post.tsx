@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { T } from "./t";
 
 type Widgets = {
   createTweet(id: string, parent: HTMLElement, options: object): Promise<HTMLElement | undefined>;
@@ -77,9 +78,14 @@ export function XPost({ id }: { id: string }) {
   return (
     <div className={`x-post ${status}`}>
       <div ref={container} />
-      {status === "loading" ? <p className="x-post-note">กำลังโหลดโพสต์…</p> : null}
+      {status === "loading" ? <p className="x-post-note"><T th="กำลังโหลดโพสต์…" en="Loading post…" /></p> : null}
       {status === "failed" ? (
-        <p className="x-post-note">แสดงโพสต์นี้ในหน้าเว็บไม่ได้ กด “ดูบน X” ด้านล่างได้เลย</p>
+        <p className="x-post-note">
+          <T
+            th="แสดงโพสต์นี้ในหน้าเว็บไม่ได้ กด “ดูบน X” ด้านล่างได้เลย"
+            en="This post can’t be shown here. Use “View on X” below."
+          />
+        </p>
       ) : null}
     </div>
   );
