@@ -53,6 +53,7 @@ export type Series = {
   image: string;
   watch: string;
   trailer: string;
+  behindTheScenes?: string;
   /** ค่า CSS object-position เช่น "30% center" */
   imagePosition: string;
 };

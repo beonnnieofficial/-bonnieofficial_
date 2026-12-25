@@ -187,6 +187,7 @@ export function parseSeries(csv: string): Series[] {
       image: isImageSource(r.image_url) ? r.image_url : "",
       watch: safeUrl(r.watch ?? ""),
       trailer: safeUrl(r.trailer ?? ""),
+      behindTheScenes: safeUrl(r.behind_the_scenes ?? ""),
       imagePosition: text(r.image_position),
     }));
 }

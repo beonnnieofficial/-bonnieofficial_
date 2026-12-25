@@ -106,6 +106,12 @@ describe("แท็บอื่น", () => {
     expect(series).toMatchObject({ image: "/images/a.jpg", watch: "" });
   });
 
+  it("Series ใช้ได้ทั้งมีและไม่มีคอลัมน์ behind_the_scenes", () => {
+    const link = "https://www.youtube.com/playlist?list=abc";
+    expect(parseSeries("title,year,role,image_url\nA,2026,Main Role,")[0].behindTheScenes).toBe("");
+    expect(parseSeries(`title,year,role,image_url,behind_the_scenes\nA,2026,Main Role,,${link}`)[0].behindTheScenes).toBe(link);
+  });
+
   it("Awards ใช้ได้แม้ไม่มีคอลัมน์ event", () => {
     expect(parseAwards("award,date\nA,2026")).toEqual([{ award: "A", date: "2026", event: "" }]);
   });

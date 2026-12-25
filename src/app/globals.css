@@ -1276,11 +1276,13 @@ html:not([lang="en"]) .only-en {
 
 .series-card-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: auto;
 }
 
 .series-card-buttons :is(a, button) {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3003,6 +3005,13 @@ html:has(.today-popup[open]) {
   .profile-about-block .about-column + .about-column {
     border-left: 0;
     padding-left: 0;
+  }
+}
+
+/* การ์ดซีรีส์สองใบต่อแถวแคบเกินกว่าจะวางปุ่มได้ */
+@media (max-width: 1024px) {
+  .series-grid {
+    grid-template-columns: 1fr;
   }
 }
 
