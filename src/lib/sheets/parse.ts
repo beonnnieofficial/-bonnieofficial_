@@ -1,9 +1,9 @@
 import Papa from "papaparse";
 import { defaultTexts, type Texts } from "@/config/texts";
-import { xPostDate } from "@/lib/dates";
+import { dateKey, MONTHS, xPostDate } from "@/lib/dates";
 import { isExternal, isImageSource, safeUrl, xPostId, youtubeId } from "@/lib/media";
 import type {
-  ArchiveVideo, Award, Contact, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
+  ArchiveVideo, Award, Contact, FoodItem, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
   ProfileGroup, ScheduleEvent, Series, SiteConfig, Social, SocialPost, Video,
 } from "./types";
 
@@ -128,6 +128,36 @@ export function parsePosts(csv: string): SocialPost[] {
     if (!posts.has(key)) posts.set(key, { id, url: r.x_link, category, date });
   }
   return [...posts.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+const FOOD_COLUMNS = {
+  name: "ชื่อ / name",
+  account: "x account / ig account",
+  amount: "จำนวนของอาหาร / amount of food",
+  status: "สถานะ / status",
+  event: "งาน / events",
+  remark: "หมายเหตุ / remark",
+};
+
+/** คำตอบจาก Google Form วันเวลาที่ส่งอยู่ในช่อง REMARK เช่น "25 Dec 2026 17:30 น." */
+export function parseFood(csv: string): FoodItem[] {
+  return parseRows(csv, Object.values(FOOD_COLUMNS))
+    .filter((r) => r[FOOD_COLUMNS.name])
+    .map((r) => {
+      const [, day, monthName = "", year, time = ""] =
+        r[FOOD_COLUMNS.remark].match(/(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s+(\d{4})(?:\s+(\d{1,2}:\d{2}))?/i) ?? [];
+      const month = MONTHS.findIndex((m) => m.toLowerCase() === monthName.toLowerCase());
+      const date = month < 0 ? "" : dateKey(Number(year), month, Number(day));
+      return {
+        date,
+        time: date ? time : "",
+        name: r[FOOD_COLUMNS.name],
+        account: text(r[FOOD_COLUMNS.account]),
+        event: text(r[FOOD_COLUMNS.event]),
+        amount: text(r[FOOD_COLUMNS.amount]),
+        status: text(r[FOOD_COLUMNS.status]),
+      };
+    });
 }
 
 export function parseContacts(csv: string): Contact[] {

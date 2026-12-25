@@ -30,6 +30,18 @@ export type Video = { id: string; url: string; title: string };
 export type ArchiveVideo = Video & { category: string; event: string; date: string };
 /** โพสต์บน X, category บอกว่าต้นทางมาจากช่องทางไหน */
 export type SocialPost = { id: string; url: string; category: string; date: string };
+/** date เป็น YYYY-MM-DD หรือว่าง, status ว่างคือยังไม่ได้ส่ง */
+export type FoodItem = {
+  date: string;
+  time: string;
+  name: string;
+  account: string;
+  event: string;
+  amount: string;
+  status: string;
+};
+/** items เป็น null เมื่ออ่านแท็บนั้นไม่ได้ */
+export type FoodGroup = { label: string; items: FoodItem[] | null };
 export type Contact = { platform: string; handle: string; url: string; icon: string };
 export type Award = { award: string; date: string; event: string };
 export type GalleryImage = { image: string; caption: string; date: string };

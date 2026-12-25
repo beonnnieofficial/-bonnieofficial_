@@ -17,5 +17,5 @@ export const fallbackMenu: MenuItem[] = [
   { label: "GALLERY", href: GALLERY_PATH, icon: "gallery" },
   { label: "CONTACT US", href: "/contact", icon: "contact" },
   { label: "INCOME-EXPENSE", href: "https://income-expenses-mocha.vercel.app/", icon: "income" },
-  { label: "FOOD SUPPORT", href: "https://bonnie-food-suport.vercel.app/queue", icon: "food" },
+  { label: "FOOD SUPPORT", href: "/food", icon: "food" },
 ];

@@ -1,16 +1,17 @@
 import "server-only";
 import { cache } from "react";
+import { FOOD_SHEET_ID, foodTabs } from "@/config/food";
 import { fallbackFooter } from "@/config/footer";
 import { fallbackMenu } from "@/config/navigation";
 import { fallbackProfile } from "@/config/profile";
 import { fallbackSeries } from "@/config/series";
 import { bangkokDate } from "@/lib/dates";
-import { fetchTab } from "./client";
+import { fetchSharedTab, fetchTab } from "./client";
 import {
-  parseArchive, parseAwards, parseBanners, parseConfig, parseContacts, parseFooter, parseGallery,
-  parseMenu, parsePosts, parseProfile, parseSchedule, parseSeries, parseSocials, parseVideos,
+  parseArchive, parseAwards, parseBanners, parseConfig, parseContacts, parseFood, parseFooter,
+  parseGallery, parseMenu, parsePosts, parseProfile, parseSchedule, parseSeries, parseSocials, parseVideos,
 } from "./parse";
-import type { OptionalTab } from "./types";
+import type { FoodGroup, OptionalTab } from "./types";
 
 /** เลข gid ของแต่ละแท็บ ดูได้จากท้าย URL ตอนเปิดแท็บนั้นใน Google Sheets */
 const GID = {
@@ -42,6 +43,19 @@ export const getOfficialVideos = async () => parseVideos(await fetchTab(GID.vide
 export const getChannelVideos = async () => parseVideos(await fetchTab(GID.youtube));
 export const getContacts = async () => parseContacts(await fetchTab(GID.contact));
 export const getAwards = async () => parseAwards(await fetchTab(GID.awards));
+
+/** ถ้าอ่านแท็บไหนไม่ได้ อีกสามแท็บยังแสดงตามปกติ */
+export const getFoodSupport = () =>
+  Promise.all(
+    foodTabs.map(async ({ label, gid }): Promise<FoodGroup> => {
+      try {
+        return { label, items: parseFood(await fetchSharedTab(FOOD_SHEET_ID, gid)) };
+      } catch (error) {
+        console.error(`[sheets] อ่านแท็บ Food Support ${label} ไม่ได้`, error);
+        return { label, items: null };
+      }
+    }),
+  );
 
 /**
  * แท็บเสริม เปิดใช้โดยใส่ <ชื่อ>_gid ในแท็บ Config

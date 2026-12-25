@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { parseArchive, parseAwards, parseConfig, parseFooter, parseGallery, parseMenu, parsePosts, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
+import { parseArchive, parseAwards, parseConfig, parseFood, parseFooter, parseGallery, parseMenu, parsePosts, parseProfile, parseRows, parseSchedule, parseSeries, parseVideos } from "./parse";
 
 const HEADER = "date,title,location,time,livestream,with,note,note_color";
 
@@ -144,5 +144,24 @@ describe("แท็บ Profile, Menu และ Footer", () => {
       socials: [{ label: "X", href: "https://x.com/a" }],
       columns: [{ title: "Explore", links: [{ label: "Blog", href: "#" }, { label: "Shop", href: "/shop" }] }],
     });
+  });
+});
+
+describe("parseFood", () => {
+  const header = '"","ชื่อ / Name","X Account / IG Account ","จำนวนของอาหาร / Amount of food","สถานะ / STATUS","งาน / EVENTS","หมายเหตุ / REMARK"';
+
+  it("อ่านวันเวลาที่ส่งจากช่อง REMARK", () => {
+    const items = parseFood(
+      [header, '"x","A","@a","5","ส่งแล้ว","งาน","5 Dec 2026\t17:30 น. (5:30 PM)"', '"x","B","@b","6 Boxes","","",""'].join("\n"),
+    );
+    expect(items).toEqual([
+      { date: "2026-12-05", time: "17:30", name: "A", account: "@a", event: "งาน", amount: "5", status: "ส่งแล้ว" },
+      { date: "", time: "", name: "B", account: "@b", event: "", amount: "6 Boxes", status: "" },
+    ]);
+  });
+
+  it("ข้อความที่ไม่ใช่วันที่ไม่ทำให้พัง", () => {
+    const [item] = parseFood([header, '"x","A","@a","5","","งาน","12 กล่อง 2026"'].join("\n"));
+    expect(item.date).toBe("");
   });
 });

@@ -60,6 +60,7 @@ npm run dev
 - Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`
 - Profile: `section` ใช้ `info`, `color`, `food` หรือ `hobby` ช่อง `color` ใส่รหัสสี เช่น `#7a2bb5`
 - Menu: `icon` ใช้ `home`, `youtube`, `gallery`, `contact`, `income` หรือ `food` ชื่ออื่นจะเป็นรูปลิงก์ เมนู GALLERY ซ่อนเองจนกว่าจะมีรูป
+- Food Support: หน้า `/food` อ่านจากชีตคำตอบของ Google Form (คนละไฟล์) เฉพาะ 4 แท็บของ Bonnie ตั้งไว้ใน `src/config/food.ts` ชีตนั้นต้องแชร์เป็น "ทุกคนที่มีลิงก์" และห้ามเปลี่ยนหัวคอลัมน์ วันเวลาที่ส่งอ่านจากช่อง REMARK แบบ `25 Dec 2026 17:30 น.` ถ้า STATUS ว่างจะขึ้น "รอส่ง" จนกว่าจะเลยวัน เปลี่ยนลิงก์ฟอร์มได้ที่ `food_form_url` ในแท็บ Config
 - Footer: `section` เป็น `social` คือแถวไอคอน นอกนั้นคือชื่อหัวข้อคอลัมน์
 
 ### เปิดใช้แท็บ Archive, Posts, Series, Gallery, Profile, Menu และ Footer
