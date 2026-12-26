@@ -1,6 +1,6 @@
 import Papa from "papaparse";
 import { defaultTexts, type Texts } from "@/config/texts";
-import { dateKey, MONTHS, xPostDate } from "@/lib/dates";
+import { isDateKey, dateKey, MONTHS, xPostDate } from "@/lib/dates";
 import { isExternal, isImageSource, safeUrl, xPostId, youtubeId } from "@/lib/media";
 import type {
   ArchiveVideo, Award, Contact, FoodItem, FooterContent, GalleryImage, LinkItem, MenuItem, OptionalTab, Profile,
@@ -58,7 +58,6 @@ export function parseBanners(csv: string): string[] {
   return parseRows(csv, ["image_url"]).map((r) => r.image_url).filter(isImageSource);
 }
 
-const isDateKey = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 export function parseSchedule(csv: string): ScheduleEvent[] {
   return parseRows(csv, ["date", "title"]).flatMap((r) => {
@@ -198,7 +197,13 @@ export function parseSeries(csv: string): Series[] {
 export function parseGallery(csv: string): GalleryImage[] {
   return parseRows(csv, ["image_url"])
     .filter((r) => isImageSource(r.image_url))
-    .map((r) => ({ image: r.image_url, caption: text(r.caption), date: text(r.date) }));
+    .map((r) => ({
+      image: r.image_url,
+      caption: text(r.caption),
+      date: text(r.date),
+      album: text(r.album),
+      albumLink: safeUrl(r.album_link ?? ""),
+    }));
 }
 
 /** รับเฉพาะลิงก์เว็บ หน้าในเว็บนี้ (/...) และ # ที่ยังไม่มีปลายทาง */

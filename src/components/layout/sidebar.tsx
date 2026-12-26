@@ -28,7 +28,7 @@ export function Sidebar({ items }: { items: MenuItem[] }) {
             </a>
           );
         }
-        const active = pathname === item.href || (item.href === "/" && homeTabs.some((tab) => tab.href === pathname));
+        const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)) || (item.href === "/" && homeTabs.some((tab) => tab.href === pathname));
         return (
           <Link
             key={`${item.label}-${item.href}`}
