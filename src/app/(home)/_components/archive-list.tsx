@@ -14,8 +14,9 @@ const ALL = "All";
 const OTHER = "Other";
 /** แบ่งย่อยเป็นงาน ๆ ตามชื่อในคอลัมน์ event */
 const PRESS_TOUR = "Press Tour";
-const BEHIND_THE_SCENES = "Behind The Scenes";
-const FILTERS = [ALL, "Interview", "Live", "Show", PRESS_TOUR, BEHIND_THE_SCENES];
+/** หมวดที่แสดงคอลัมน์ event ใต้คลิป */
+const SHOWS_EVENT = [PRESS_TOUR, "Behind The Scenes", "Fan Meeting"];
+const FILTERS = [ALL, "Interview", "Live", "Show", ...SHOWS_EVENT];
 /** หมวดย่อย ชื่อต้องตรงกับคอลัมน์ event ถ้าว่างหรือไม่ตรงจะอยู่ใน Other */
 const SUB_FILTERS: Record<string, string[]> = {
   Live: ["GMMTV Live House", "GMMTV Live", "GMMTV Official", OTHER],
@@ -27,8 +28,8 @@ const PAGE_SIZE = 12;
 /** Press Tour งานที่มีคลิปเกินหนึ่งแถวจะเลื่อนซ้ายขวาแทน */
 const ROW_SIZE = 4;
 
-/** ไม่สนตัวเล็กตัวใหญ่และ s ท้ายคำ เช่น Behind The Scene */
-const categoryKey = (category: string) => category.toLowerCase().replace(/s$/, "");
+/** ไม่สนตัวเล็กตัวใหญ่ ช่องว่าง และ s ท้ายคำ เช่น Behind The Scene, Fanmeeting */
+const categoryKey = (category: string) => category.toLowerCase().replace(/\s+/g, "").replace(/s$/, "");
 const isIn = (video: ArchiveVideo, category: string) =>
   categoryKey(video.category) === categoryKey(category);
 
@@ -54,7 +55,7 @@ function VideoCard({ video, showEvent = false }: { video: ArchiveVideo; showEven
       <VideoLink video={video} className="yt-card" titleClassName="yt-card-title" />
       <p className="archive-meta">
         {video.category ? <span className="series-card-role-badge">{video.category}</span> : null}
-        {showEvent && video.event && (isIn(video, PRESS_TOUR) || isIn(video, BEHIND_THE_SCENES)) ? <span>{video.event}</span> : null}
+        {showEvent && video.event && SHOWS_EVENT.some((category) => isIn(video, category)) ? <span>{video.event}</span> : null}
         {video.date ? <time dateTime={video.date}>{formatDateKey(video.date)}</time> : null}
       </p>
     </div>
