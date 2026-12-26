@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { RemoteImage } from "@/components/ui/remote-image";
-import { showDate } from "@/lib/albums";
 import { useT } from "@/lib/lang";
 import type { GalleryImage } from "@/lib/sheets/types";
 
@@ -27,10 +26,10 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
             key={`${image.image}-${i}`}
             type="button"
             className="gallery-item"
-            aria-label={`${t("ดูรูปขยาย", "Enlarge photo")} ${image.caption || i + 1}`}
+            aria-label={`${t("ดูรูปขยาย", "Enlarge photo")} ${i + 1}`}
             onClick={() => open(i)}
           >
-            <RemoteImage src={image.image} alt={image.caption} width={400} />
+            <RemoteImage src={image.image} alt={image.album} width={400} />
           </button>
         ))}
       </div>
@@ -48,8 +47,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
       >
         {current ? (
           <figure>
-            <RemoteImage key={current.image} src={current.image} alt={current.caption} width={1000} priority />
-            <figcaption>{[current.caption, showDate(current.date)].filter(Boolean).join(" · ")}</figcaption>
+            <RemoteImage key={current.image} src={current.image} alt={current.album} width={1000} priority />
           </figure>
         ) : null}
         <button type="button" className="gallery-close" aria-label={t("ปิด", "Close")} onClick={() => dialog.current?.close()}>&#x2715;</button>

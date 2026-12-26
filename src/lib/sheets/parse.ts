@@ -199,7 +199,6 @@ export function parseGallery(csv: string): GalleryImage[] {
     .filter((r) => isImageSource(r.image_url))
     .map((r) => ({
       image: r.image_url,
-      caption: text(r.caption),
       date: text(r.date),
       album: text(r.album),
       albumCover: isImageSource(r.album_cover ?? "") ? r.album_cover : "",

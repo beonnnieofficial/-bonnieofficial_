@@ -2942,12 +2942,6 @@ button.day {
   border-radius: var(--radius-md);
 }
 
-.gallery-dialog figcaption {
-  margin-top: 10px;
-  color: #fff;
-  font-size: var(--text-sm);
-}
-
 .gallery-close {
   position: absolute;
   top: 12px;

@@ -45,7 +45,7 @@ describe("parseRows", () => {
   });
 
   it("แท็บที่มีแต่หัวคอลัมน์ได้รายการว่าง", () => {
-    expect(parseGallery("image_url,caption,date")).toEqual([]);
+    expect(parseGallery("image_url,album,date")).toEqual([]);
   });
 });
 
