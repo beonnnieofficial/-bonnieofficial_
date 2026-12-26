@@ -25,7 +25,8 @@ export type ScheduleEvent = {
 };
 
 export type Social = { platform: string; image: string; link: string; followers: string };
-export type Video = { id: string; url: string; title: string };
+/** id ว่างคือคลิปจากเว็บอื่นที่ไม่ใช่ YouTube, image คือปกที่ใส่เองในชีต */
+export type Video = { id: string; url: string; title: string; image?: string };
 /** คลิปย้อนหลัง event คือชื่องานของ Press Tour ชื่อเรื่องของ Behind The Scenes หรือหมวดย่อยของ Live และ Show, date เป็น YYYY-MM-DD หรือว่าง */
 export type ArchiveVideo = Video & { category: string; event: string; date: string };
 /** โพสต์บน X, category บอกว่าต้นทางมาจากช่องทางไหน */

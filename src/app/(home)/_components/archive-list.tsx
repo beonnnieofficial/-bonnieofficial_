@@ -65,7 +65,7 @@ function VideoCard({ video, showEvent = false }: { video: ArchiveVideo; showEven
 function VideoGrid({ videos, showEvent }: { videos: ArchiveVideo[]; showEvent?: boolean }) {
   return (
     <div className="yt-page-grid archive-grid">
-      {videos.map((video, i) => <VideoCard key={`${video.id}-${i}`} video={video} showEvent={showEvent} />)}
+      {videos.map((video, i) => <VideoCard key={`${video.url}-${i}`} video={video} showEvent={showEvent} />)}
     </div>
   );
 }
@@ -115,7 +115,7 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
             <h2>{event === OTHERS ? <Bilingual text={event} /> : event}</h2>
             {eventVideos.length > ROW_SIZE ? (
               <VideoSlider>
-                {eventVideos.map((video, i) => <VideoCard key={`${video.id}-${i}`} video={video} />)}
+                {eventVideos.map((video, i) => <VideoCard key={`${video.url}-${i}`} video={video} />)}
               </VideoSlider>
             ) : (
               <VideoGrid videos={eventVideos} />

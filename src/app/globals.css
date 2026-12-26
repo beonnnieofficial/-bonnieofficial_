@@ -1042,6 +1042,20 @@ html:not([lang="en"]) .only-en {
   display: block;
 }
 
+.video-cover-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--video-ratio);
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .yt-card-title {
   color: #444;
   margin-top: 4px;

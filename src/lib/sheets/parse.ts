@@ -100,14 +100,17 @@ export function parseVideos(csv: string): Video[] {
   return parseRows(csv, ["youtube_link", "title"]).flatMap((r) => toVideo(r) ?? []);
 }
 
-/** เรียงใหม่ไปเก่า คลิปที่ไม่มีวันที่อยู่ท้ายสุด */
+/** รับคลิปจากเว็บอื่นด้วย เรียงใหม่ไปเก่า คลิปที่ไม่มีวันที่อยู่ท้ายสุด */
 export function parseArchive(csv: string): ArchiveVideo[] {
   return parseRows(csv, ["youtube_link", "title", "category", "date"])
     .flatMap((r) => {
-      const video = toVideo(r);
-      if (!video) return [];
+      const url = safeUrl(r.youtube_link);
+      if (!URL.canParse(url)) return [];
       return [{
-        ...video,
+        id: youtubeId(url) ?? "",
+        url,
+        title: r.title ?? "",
+        image: isImageSource(r.image_url ?? "") ? r.image_url : "",
         category: text(r.category),
         event: text(r.event),
         date: isDateKey(r.date) ? r.date : "",

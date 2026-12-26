@@ -44,7 +44,7 @@ npm run dev
 | Socials | `platform, image_url, link, followers` | SOCIAL MEDIA |
 | Videos, Youtube | `youtube_link, title` | OFFICIAL VIDEO, หน้า YouTube |
 | Awards | `award, date, event` | รางวัล |
-| Archive | `youtube_link, title, category, event, date` | แท็บ VDO ARCHIVE |
+| Archive | `youtube_link, image_url, title, category, event, date` | แท็บ VDO ARCHIVE |
 | Posts | `x_link, category, date` | แท็บ SOCIAL ARCHIVE |
 | Contact | `platform, handle, url, icon` | หน้า Contact |
 | Series | `title, year, role, image_url, watch, trailer, behind_the_scenes, image_position` | หน้า Series |
@@ -57,6 +57,7 @@ npm run dev
 - ภาษา: ปุ่ม TH | EN มุมขวาบน แปลเฉพาะปุ่มและข้อความของเว็บ ข้อมูลในชีตแสดงตามเดิม ยกเว้นช่องที่เขียนแบบ `ไทย / English` (เช่น `popup_title`) และแท็บ Profile ที่จะแสดงทีละภาษา ในโค้ดใช้ `<T th="" en="" />` คำบรรยายหน้า Series ภาษาอังกฤษแก้ได้ที่ `series_description_en` ในแท็บ Config
 - Config: `popup_enabled` ใส่ `no` เพื่อปิดป๊อปอัปงานวันนี้ เว้นว่างหรือไม่มีแถวนี้คือเปิด หัวข้อป๊อปอัปแก้ที่ `popup_title`
 - Posts: ลิงก์โพสต์ X, `category` ใช้ `X`, `Instagram Post`, `Instagram Story`, `IG Broadcast`, `TikTok`, `Weibo` หรือ `Other` ช่อง `date` เว้นว่างได้ เว็บจะใช้วันที่โพสต์ลง X เปิดมาเห็นเฉพาะโพสต์ของวันล่าสุดในแต่ละหมวด ที่เหลือกดแสดงเพิ่มเติม
+- Archive: `youtube_link` ใส่ลิงก์เว็บอื่นได้ด้วย โดยใส่รูปปกแนวนอนใน `image_url` คลิป YouTube เว้นว่างได้ ปกขึ้นเอง
 - Archive: `category` ใช้ `Interview`, `Live`, `Show`, `Press Tour`, `Behind The Scenes` หรือ `Fan Meeting` ช่อง `event` ของ Press Tour ใส่ชื่องาน (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) ของ Behind The Scenes และ Fan Meeting ใส่ชื่อเรื่องหรือชื่องาน แสดงใต้คลิป (เว้นว่างได้) ของ Live ใส่หมวดย่อย `GMMTV Live House`, `GMMTV Live`, `GMMTV Official` หรือ `Other` ของ Show ใส่ `Conversations`, `Song`, `Kazz` หรือ `Other` (เว้นว่าง = Other) เรียงจาก `date` ใหม่ไปเก่าให้เอง แสดงหน้าละ 12 คลิป ยกเว้น Press Tour ที่แสดงครบทุกงาน (งานที่มีเกิน 4 คลิปเลื่อนซ้ายขวา)
 - Series: `behind_the_scenes` ใส่ลิงก์ของปุ่ม BTS/Special เว้นว่างได้ ถ้าว่างจะไม่มีปุ่ม
 - Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`

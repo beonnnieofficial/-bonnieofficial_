@@ -88,6 +88,24 @@ describe("แท็บอื่น", () => {
     expect(parseArchive(csv)[0].event).toBe("");
   });
 
+  it("Archive รับลิงก์เว็บอื่นพร้อมปก และไม่เข้าใจผิดว่าเป็น YouTube", () => {
+    const videos = parseArchive(
+      [
+        "youtube_link,title,category,date,image_url",
+        "https://www.facebook.com/watch/?v=12345678901,A,Show,2026-01-05,https://example.com/a.jpg",
+        "https://www.tiktok.com/@a/video/123,B,Show,2026-01-04,-",
+        "https://youtu.be/bbbbbbbbbbb?si=x,C,Show,2026-01-03,",
+        "https://www.youtube.com/watch?app=desktop&v=ccccccccccc,D,Show,2026-01-02,",
+        "https://m.youtube.com/shorts/ddddddddddd,E,Show,2026-01-01,",
+        "javascript:alert(1),F,Show,2026-01-01,",
+        "https://,G,Show,2026-01-01,",
+      ].join("\n"),
+    );
+    expect(videos.map((v) => [v.title, v.id, v.image])).toEqual([
+      ["A", "", "https://example.com/a.jpg"], ["B", "", ""], ["C", "bbbbbbbbbbb", ""], ["D", "ccccccccccc", ""], ["E", "ddddddddddd", ""],
+    ]);
+  });
+
   it("Posts ใช้วันที่จากเลขโพสต์เมื่อไม่ได้ใส่ ตัดแถวซ้ำ และข้ามลิงก์ที่ไม่ใช่โพสต์ X", () => {
     const posts = parsePosts(
       [

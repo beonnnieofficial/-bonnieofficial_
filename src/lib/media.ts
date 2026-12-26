@@ -1,5 +1,6 @@
 const DRIVE_ID = /(?:\/d\/|[?&]id=)([\w-]{10,})/;
 const X_POST_ID = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:i\/web|i|\w+)\/status\/(\d+)/i;
+const YOUTUBE_HOST = /^https?:\/\/(?:[\w-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)\//i;
 const YOUTUBE_ID = /(?:[?&]v=|youtu\.be\/|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/;
 
 /** รับเฉพาะลิงก์ http(s) กันข้อความอื่นในชีตกลายเป็นลิงก์ที่ไม่ปลอดภัย */
@@ -27,7 +28,7 @@ export function isImageSource(value: string): boolean {
 }
 
 export function youtubeId(url: string): string | null {
-  return url.match(YOUTUBE_ID)?.[1] ?? null;
+  return YOUTUBE_HOST.test(url) ? (url.match(YOUTUBE_ID)?.[1] ?? null) : null;
 }
 
 export function xPostId(url: string): string | null {
