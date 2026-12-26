@@ -2798,12 +2798,6 @@ button.day {
   object-fit: cover;
 }
 
-.album-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 20px;
-}
-
 .album-card {
   color: #777;
   font-size: var(--text-sm);
@@ -2812,9 +2806,9 @@ button.day {
 
 .album-cover {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--video-ratio);
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-md);
   background: var(--color-placeholder);
   box-shadow: 0 0 18px rgba(172, 105, 217, 0.35);
 }
@@ -2878,11 +2872,6 @@ button.day {
 }
 
 @media (max-width: 768px) {
-  .album-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
-  }
-
   .album-card h2 {
     margin-top: 8px;
     font-size: 0.9rem;

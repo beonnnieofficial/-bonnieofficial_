@@ -10,9 +10,6 @@ import { PhotoCount } from "../photo-count";
 
 type Props = { params: Promise<{ album: string }> };
 
-/** สร้างหน้าของแต่ละอัลบั้มเมื่อมีคนเปิดครั้งแรก แล้วเก็บไว้ใช้ซ้ำ */
-export const generateStaticParams = () => [];
-
 async function findAlbum(params: Props["params"]) {
   const { album: param } = await params;
   const albums = groupAlbums(await getGallery());

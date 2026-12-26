@@ -15,7 +15,7 @@ export default async function GalleryPage() {
   const albums = groupAlbums(images);
 
   let content = (
-    <div className="album-grid">
+    <div className="yt-page-grid">
       {albums.map(({ slug, name, date, cover, images: photos }) => (
         <Link key={slug} href={`${GALLERY_PATH}/${encodeURIComponent(slug)}`} className="album-card">
           <div className="album-cover">
