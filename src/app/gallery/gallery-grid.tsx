@@ -5,10 +5,15 @@ import { RemoteImage } from "@/components/ui/remote-image";
 import { useT } from "@/lib/lang";
 import type { GalleryImage } from "@/lib/sheets/types";
 
+/** สัดส่วนที่ใช้จองที่ไว้จนกว่ารูปจะโหลด */
+const DEFAULT_HEIGHT = 4 / 3;
+
 export function GalleryGrid({ images }: { images: GalleryImage[] }) {
   const t = useT();
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
+  /** ความสูงต่อความกว้างของแต่ละรูป ใช้จัดเรียงแบบ Pinterest */
+  const [heights, setHeights] = useState<Record<string, number>>({});
   const current = index === null ? null : images[index];
 
   const open = (i: number) => {
@@ -18,20 +23,26 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
   const move = (step: -1 | 1) =>
     setIndex((i) => (i === null ? null : (i + step + images.length) % images.length));
 
+  const saveSize = (src: string, width: number, height: number) =>
+    setHeights((all) => (all[src] ? all : { ...all, [src]: height / width }));
+
   return (
     <>
-      <div className="gallery-grid">
-        {images.map((image, i) => (
-          <button
-            key={`${image.image}-${i}`}
-            type="button"
-            className="gallery-item"
-            aria-label={`${t("ดูรูปขยาย", "Enlarge photo")} ${i + 1}`}
-            onClick={() => open(i)}
-          >
-            <RemoteImage src={image.image} alt={image.album} width={400} />
-          </button>
-        ))}
+      <div className="gallery-wall">
+        <div className="gallery-grid">
+          {images.map((image, i) => (
+            <button
+              key={`${image.image}-${i}`}
+              type="button"
+              className="gallery-item"
+              aria-label={`${t("ดูรูปขยาย", "Enlarge photo")} ${i + 1}`}
+              style={{ "--height": Math.round((heights[image.image] ?? DEFAULT_HEIGHT) * 100) } as React.CSSProperties}
+              onClick={() => open(i)}
+            >
+              <RemoteImage src={image.image} alt={image.album} width={400} onSize={(w, h) => saveSize(image.image, w, h)} />
+            </button>
+          ))}
+        </div>
       </div>
       {/* <dialog> จัดการปุ่ม Esc และโฟกัสให้เอง คลิกพื้นหลังเพื่อปิด */}
       <dialog
