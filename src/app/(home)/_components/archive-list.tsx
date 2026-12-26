@@ -10,11 +10,11 @@ import { useT } from "@/lib/lang";
 import type { ArchiveVideo } from "@/lib/sheets/types";
 import { VideoSlider } from "./video-slider";
 
-/** แบ่งย่อยเป็นงาน ๆ ตามชื่อในคอลัมน์ event */
-const PRESS_TOUR = "Press Tour";
 const ALL = "All";
 const OTHER = "Other";
-const FILTERS = [ALL, "Interview", "Live", "Show", PRESS_TOUR];
+/** แบ่งเป็นงานหรือเรื่อง ตามชื่อในคอลัมน์ event */
+const GROUPED = ["Press Tour", "Behind The Scenes"];
+const FILTERS = [ALL, "Interview", "Live", "Show", ...GROUPED];
 /** หมวดย่อย ชื่อต้องตรงกับคอลัมน์ event ถ้าว่างหรือไม่ตรงจะอยู่ใน Other */
 const SUB_FILTERS: Record<string, string[]> = {
   Live: ["GMMTV Live House", "GMMTV Live", "GMMTV Official", OTHER],
@@ -23,11 +23,13 @@ const SUB_FILTERS: Record<string, string[]> = {
 
 /** คอมแถวละ 4 คลิป 3 แถว */
 const PAGE_SIZE = 12;
-/** Press Tour งานที่มีคลิปเกินหนึ่งแถวจะเลื่อนซ้ายขวาแทน */
+/** กลุ่มที่มีคลิปเกินหนึ่งแถวจะเลื่อนซ้ายขวาแทน */
 const ROW_SIZE = 4;
 
+/** ไม่สนตัวเล็กตัวใหญ่และ s ท้ายคำ เช่น Behind The Scene */
+const categoryKey = (category: string) => category.toLowerCase().replace(/s$/, "");
 const isIn = (video: ArchiveVideo, category: string) =>
-  video.category.toLowerCase() === category.toLowerCase();
+  categoryKey(video.category) === categoryKey(category);
 
 const subTypeOf = (video: ArchiveVideo, types: string[]) =>
   types.find((type) => type.toLowerCase() === video.event.toLowerCase()) ?? OTHER;
@@ -51,7 +53,7 @@ function VideoCard({ video, showEvent = false }: { video: ArchiveVideo; showEven
       <VideoLink video={video} className="yt-card" titleClassName="yt-card-title" />
       <p className="archive-meta">
         {video.category ? <span className="series-card-role-badge">{video.category}</span> : null}
-        {showEvent && video.event && isIn(video, PRESS_TOUR) ? <span>{video.event}</span> : null}
+        {showEvent && video.event && GROUPED.some((category) => isIn(video, category)) ? <span>{video.event}</span> : null}
         {video.date ? <time dateTime={video.date}>{formatDateKey(video.date)}</time> : null}
       </p>
     </div>
@@ -103,7 +105,7 @@ export function ArchiveList({ videos }: { videos: ArchiveVideo[] }) {
   );
   if (shown.length === 0) {
     content = <p className="empty-state"><T th="ยังไม่มีวิดีโอในหมวดนี้" en="No videos in this category yet" /></p>;
-  } else if (filter === PRESS_TOUR) {
+  } else if (GROUPED.includes(filter)) {
     content = (
       <>
         {groupByEvent(shown).map(([event, eventVideos]) => (

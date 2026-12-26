@@ -2238,7 +2238,7 @@ button.day {
   white-space: nowrap;
 }
 
-/* ห้าปุ่มให้พอดีหนึ่งแถวบนมือถือ ถ้าจอแคบกว่านั้นจึงขึ้นแถวใหม่ */
+/* บนมือถือปุ่มที่เกินหนึ่งแถวขึ้นแถวใหม่ */
 @media (max-width: 768px) {
   .series-filter-bar {
     flex-wrap: wrap;
