@@ -57,17 +57,17 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
         }}
       >
         {current ? (
-          <figure>
+          <figure style={{ "--height": heights[current.image] ?? DEFAULT_HEIGHT } as React.CSSProperties}>
             <RemoteImage key={current.image} src={current.image} alt={current.album} width={1000} priority />
+            {images.length > 1 ? (
+              <>
+                <button type="button" className="yt-slider-nav gallery-prev" aria-label={t("รูปก่อนหน้า", "Previous photo")} onClick={() => move(-1)}>&#8249;</button>
+                <button type="button" className="yt-slider-nav gallery-next" aria-label={t("รูปถัดไป", "Next photo")} onClick={() => move(1)}>&#8250;</button>
+              </>
+            ) : null}
           </figure>
         ) : null}
         <button type="button" className="gallery-close" aria-label={t("ปิด", "Close")} onClick={() => dialog.current?.close()}>&#x2715;</button>
-        {images.length > 1 ? (
-          <>
-            <button type="button" className="yt-slider-nav gallery-prev" aria-label={t("รูปก่อนหน้า", "Previous photo")} onClick={() => move(-1)}>&#8249;</button>
-            <button type="button" className="yt-slider-nav gallery-next" aria-label={t("รูปถัดไป", "Next photo")} onClick={() => move(1)}>&#8250;</button>
-          </>
-        ) : null}
       </dialog>
     </>
   );
