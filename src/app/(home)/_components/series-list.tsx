@@ -50,7 +50,7 @@ export function SeriesList({ series }: { series: Series[] }) {
                   <button className="btn-trailer" type="button" onClick={() => setToast("ทีเซอร์ยังไม่เปิดเผย / Teaser not yet available")}>Trailer</button>
                 )}
                 {s.behindTheScenes ? (
-                  <a className="btn-trailer" href={s.behindTheScenes} target="_blank" rel="noopener noreferrer">Behind The Scenes</a>
+                  <a className="btn-trailer" href={s.behindTheScenes} target="_blank" rel="noopener noreferrer">BTS/Special</a>
                 ) : null}
               </div>
             </div>
