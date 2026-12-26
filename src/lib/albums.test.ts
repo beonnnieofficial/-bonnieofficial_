@@ -20,6 +20,11 @@ describe("groupAlbums", () => {
     ]);
   });
 
+  it("ปกที่ใส่แยกไม่รวมอยู่ในรูปของอัลบั้ม", () => {
+    const [album] = groupAlbums(parseGallery("image_url,album,album_cover\n/1.jpg,A,\n/2.jpg,A,/cover.jpg"));
+    expect([album.cover, album.images.map((i) => i.image)]).toEqual(["/cover.jpg", ["/1.jpg", "/2.jpg"]]);
+  });
+
   it("แสดงวันที่แบบอื่นตามที่พิมพ์ในชีต", () => {
     expect([showDate("2026-05-01"), showDate("May 2026"), showDate("")]).toEqual(["01 May 2026", "May 2026", ""]);
   });

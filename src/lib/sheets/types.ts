@@ -45,8 +45,8 @@ export type FoodItem = {
 export type FoodGroup = { label: string; labelEn: string; items: FoodItem[] | null };
 export type Contact = { platform: string; handle: string; url: string; icon: string };
 export type Award = { award: string; date: string; event: string };
-/** album คือชื่องาน, albumLink คือลิงก์โฟลเดอร์รูปทั้งหมด */
-export type GalleryImage = { image: string; caption: string; date: string; album: string; albumLink: string };
+/** album คือชื่องาน, albumCover คือปกที่ไม่แสดงในอัลบั้ม, albumLink คือลิงก์โฟลเดอร์รูปทั้งหมด */
+export type GalleryImage = { image: string; caption: string; date: string; album: string; albumCover: string; albumLink: string };
 
 export type Series = {
   title: string;

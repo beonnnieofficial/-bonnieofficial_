@@ -16,11 +16,11 @@ export default async function GalleryPage() {
 
   let content = (
     <div className="album-grid">
-      {albums.map(({ slug, name, date, images: [cover, ...rest] }) => (
+      {albums.map(({ slug, name, date, cover, images: photos }) => (
         <Link key={slug} href={`${GALLERY_PATH}/${encodeURIComponent(slug)}`} className="album-card">
           <div className="album-cover">
-            <RemoteImage src={cover.image} alt="" width={420} />
-            <span className="album-count"><PhotoCount count={rest.length + 1} /></span>
+            <RemoteImage src={cover || photos[0].image} alt="" width={420} />
+            <span className="album-count"><PhotoCount count={photos.length} /></span>
           </div>
           <h2>{slug === OTHER_ALBUM ? <T th="อื่น ๆ" en="Others" /> : <Bilingual text={name} />}</h2>
           {date ? <p>{showDate(date)}</p> : null}
