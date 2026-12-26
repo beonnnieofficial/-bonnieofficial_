@@ -48,7 +48,7 @@ npm run dev
 | Posts | `x_link, category, date` | แท็บ SOCIAL ARCHIVE |
 | Contact | `platform, handle, url, icon` | หน้า Contact |
 | Series | `title, year, role, image_url, watch, trailer, behind_the_scenes, image_position` | หน้า Series |
-| Gallery | `image_url, album, date, album_cover, album_link` | หน้า Gallery |
+| Gallery | `image_url, album, date, album_cover` | หน้า Gallery |
 | Profile | `section, label_th, value_th, label_en, value_en, color` | การ์ดโปรไฟล์ |
 | Menu | `label, link, icon` | เมนู |
 | Footer | `section, label, link` | ท้ายเว็บ |
@@ -58,7 +58,7 @@ npm run dev
 - Config: `popup_enabled` ใส่ `no` เพื่อปิดป๊อปอัปงานวันนี้ เว้นว่างหรือไม่มีแถวนี้คือเปิด หัวข้อป๊อปอัปแก้ที่ `popup_title`
 - Posts: ลิงก์โพสต์ X, `category` ใช้ `X`, `Instagram Post`, `Instagram Story`, `IG Broadcast`, `TikTok`, `Weibo` หรือ `Other` ช่อง `date` เว้นว่างได้ เว็บจะใช้วันที่โพสต์ลง X เปิดมาเห็นเฉพาะโพสต์ของวันล่าสุดในแต่ละหมวด ที่เหลือกดแสดงเพิ่มเติม
 - Archive: `youtube_link` ใส่ลิงก์เว็บอื่นได้ด้วย โดยใส่รูปปกแนวนอนใน `image_url` คลิป YouTube เว้นว่างได้ ปกขึ้นเอง
-- Gallery: แถวละ 1 รูป `album` ใส่ชื่องาน (ชื่อเหมือนกันอยู่อัลบั้มเดียวกัน) `album_cover` ใส่ลิงก์รูปปกแถวเดียวพอ ปกจะไม่แสดงในอัลบั้ม ถ้าเว้นว่างใช้รูปแถวแรกเป็นปก `album_link` ใส่ลิงก์โฟลเดอร์รูปทั้งหมดแถวเดียวพอ `album_cover` และ `album_link` เว้นว่างได้ ถ้าไม่ใส่ `album` เลยจะแสดงรูปรวมหน้าเดียว
+- Gallery: แถวละ 1 รูป `album` ใส่ชื่องาน (ชื่อเหมือนกันอยู่อัลบั้มเดียวกัน) `album_cover` ใส่ลิงก์รูปปกแถวเดียวพอ ปกจะไม่แสดงในอัลบั้ม ถ้าเว้นว่างใช้รูปแถวแรกเป็นปก ถ้าไม่ใส่ `album` เลยจะแสดงรูปรวมหน้าเดียว
 - Archive: `category` ใช้ `Interview`, `Live`, `Show`, `Press Tour`, `Behind The Scenes` หรือ `Fan Meeting` ช่อง `event` ของ Press Tour ใส่ชื่องาน (ชื่อเหมือนกันอยู่กลุ่มเดียวกัน) ของ Behind The Scenes และ Fan Meeting ใส่ชื่อเรื่องหรือชื่องาน แสดงใต้คลิป (เว้นว่างได้) ของ Live ใส่หมวดย่อย `GMMTV Live House`, `GMMTV Live`, `GMMTV Official` หรือ `Other` ของ Show ใส่ `Conversations`, `Song`, `Kazz` หรือ `Other` (เว้นว่าง = Other) เรียงจาก `date` ใหม่ไปเก่าให้เอง แสดงหน้าละ 12 คลิป ยกเว้น Press Tour ที่แสดงครบทุกงาน (งานที่มีเกิน 4 คลิปเลื่อนซ้ายขวา)
 - Series: `behind_the_scenes` ใส่ลิงก์ของปุ่ม BTS/Special เว้นว่างได้ ถ้าว่างจะไม่มีปุ่ม
 - Series: `role` ใช้ `Main Role` หรือ `Support Role` ถ้ายังไม่ฉายใส่ `year` เป็น `Upcoming`

@@ -1,7 +1,7 @@
 import { formatDateKey, isDateKey } from "./dates";
 import type { GalleryImage } from "./sheets/types";
 
-export type Album = { slug: string; name: string; date: string; cover: string; link: string; images: GalleryImage[] };
+export type Album = { slug: string; name: string; date: string; cover: string; images: GalleryImage[] };
 
 /** อัลบั้มของรูปที่ไม่ได้ใส่ชื่องาน */
 export const OTHER_ALBUM = "others";
@@ -17,10 +17,9 @@ export function groupAlbums(images: GalleryImage[]): Album[] {
   const albums = new Map<string, Album>();
   for (const image of images) {
     const slug = toSlug(image.album);
-    const album = albums.get(slug) ?? { slug, name: image.album, date: "", cover: "", link: "", images: [] };
+    const album = albums.get(slug) ?? { slug, name: image.album, date: "", cover: "", images: [] };
     album.date ||= image.date;
     album.cover ||= image.albumCover;
-    album.link ||= image.albumLink;
     album.images.push(image);
     albums.set(slug, album);
   }

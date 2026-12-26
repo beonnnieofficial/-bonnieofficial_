@@ -202,7 +202,6 @@ export function parseGallery(csv: string): GalleryImage[] {
       date: text(r.date),
       album: text(r.album),
       albumCover: isImageSource(r.album_cover ?? "") ? r.album_cover : "",
-      albumLink: safeUrl(r.album_link ?? ""),
     }));
 }
 

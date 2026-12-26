@@ -35,15 +35,8 @@ export default async function AlbumPage({ params }: Props) {
     <>
       <Link href={GALLERY_PATH} className="album-back">&#8249; <T th="อัลบั้มทั้งหมด" en="All albums" /></Link>
       <div className="album-head">
-        <div>
-          <h1>{album.slug === OTHER_ALBUM ? <T th="อื่น ๆ" en="Others" /> : <Bilingual text={album.name} />}</h1>
-          <p>{album.date ? `${showDate(album.date)} · ` : null}<PhotoCount count={album.images.length} /></p>
-        </div>
-        {album.link ? (
-          <a className="album-link" href={album.link} target="_blank" rel="noopener noreferrer">
-            <T th="ดูรูปทั้งหมด" en="View all photos" />
-          </a>
-        ) : null}
+        <h1>{album.slug === OTHER_ALBUM ? <T th="อื่น ๆ" en="Others" /> : <Bilingual text={album.name} />}</h1>
+        <p>{album.date ? `${showDate(album.date)} · ` : null}<PhotoCount count={album.images.length} /></p>
       </div>
       <GalleryGrid images={album.images} />
     </>
